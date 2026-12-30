@@ -1,0 +1,182 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--violet);
+  border-radius: var(--round);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--quick), color var(--quick);
+}
+
+.primary {
+  background: var(--violet);
+  color: var(--floor);
+}
+
+.primary:hover {
+  background: var(--violet-deep);
+  border-color: var(--violet-deep);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--violet);
+}
+
+.quiet:hover {
+  background: var(--lilac-deep);
+}
+
+/* A fact that is still missing: a dashed line, like a line not painted yet */
+.pending {
+  display: inline-block;
+  padding-inline: 0.1em;
+  border-bottom: 2px dashed currentColor;
+  font-family: var(--text);
+  font-size: var(--size-small);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.pendingBlock {
+  margin-top: 2.25rem;
+  padding: 1.5rem;
+  border: 2px dashed var(--violet);
+  max-width: 38rem;
+}
+
+.pendingBlock p {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.pendingTitle {
+  font-family: var(--display);
+  font-size: var(--size-subtitle);
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--floor);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  min-height: var(--header);
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: auto;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--violet);
+}
+
+.links {
+  display: none;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a,
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--violet);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.languages {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languages a {
+  min-width: 2.75rem;
+  color: var(--ink-soft);
+}
+
+.languages a[aria-current] {
+  color: var(--violet);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.headerCta {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 23.5rem) {
+  .headerInner {
+    gap: 0.25rem 0.6rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .links {
+    display: flex;
+  }
+}
+
+/* Footer */
+.footer {
+  background: var(--violet);
+  color: var(--floor);
+  --focus: var(--floor);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1rem var(--gutter);
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.footerInner > :first-child {
+  margin-right: auto;
+}
+
+.footerInner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}

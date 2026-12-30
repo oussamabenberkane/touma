@@ -1,0 +1,75 @@
+import type { Locale } from "@/lib/i18n/config";
+import { format, type Dictionary } from "@/lib/i18n";
+import type { Availability, PlayerFacts, SeasonStats } from "./types";
+
+/** A labelled value ready to show. `null` renders as a marked placeholder. */
+export interface Fact {
+  label: string;
+  value: string | null;
+}
+
+const number = (locale: Locale, digits: number) =>
+  new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+function metres(cm: number | null, locale: Locale): string | null {
+  return cm === null ? null : `${number(locale, 2).format(cm / 100)}\u00a0m`;
+}
+
+function decimal(value: number | null, locale: Locale, digits: number): string | null {
+  return value === null ? null : number(locale, digits).format(value);
+}
+
+/** What a scout looks for first. */
+export function keyFacts(player: PlayerFacts, t: Dictionary, locale: Locale): Fact[] {
+  return [
+    { label: t.facts.number, value: player.jerseyNumber === null ? null : String(player.jerseyNumber) },
+    { label: t.facts.position, value: t.position[player.position] },
+    { label: t.facts.height, value: metres(player.heightCm, locale) },
+    { label: t.facts.attackReach, value: metres(player.attackReachCm, locale) },
+    { label: t.facts.blockReach, value: metres(player.blockReachCm, locale) },
+  ];
+}
+
+export function profileFacts(player: PlayerFacts, t: Dictionary, locale: Locale): Fact[] {
+  return [
+    { label: t.facts.height, value: metres(player.heightCm, locale) },
+    { label: t.facts.standingReach, value: metres(player.standingReachCm, locale) },
+    { label: t.facts.attackReach, value: metres(player.attackReachCm, locale) },
+    { label: t.facts.blockReach, value: metres(player.blockReachCm, locale) },
+    { label: t.facts.hand, value: player.dominantHand && t.hand[player.dominantHand] },
+    { label: t.facts.birthYear, value: player.birthYear === null ? null : String(player.birthYear) },
+    { label: t.facts.nationality, value: player.nationality },
+    { label: t.facts.languages, value: player.languages?.length ? player.languages.join(", ") : null },
+  ];
+}
+
+export function statFacts(stats: SeasonStats, t: Dictionary, locale: Locale): Fact[] {
+  const efficiency = decimal(stats.attackEfficiencyPct, locale, 0);
+  return [
+    { label: t.stats.blocksPerSet, value: decimal(stats.blocksPerSet, locale, 2) },
+    { label: t.stats.attackEfficiency, value: efficiency && `${efficiency}\u00a0%` },
+    { label: t.stats.acesPerSet, value: decimal(stats.acesPerSet, locale, 2) },
+    { label: t.stats.setsPlayed, value: decimal(stats.setsPlayed, locale, 0) },
+  ];
+}
+
+export function seasonLabel(stats: SeasonStats, t: Dictionary): string | null {
+  return stats.season === null ? null : format(t.stats.season, { season: stats.season });
+}
+
+export function availabilityFacts(a: Availability, t: Dictionary, locale: Locale): Fact[] {
+  return [
+    { label: t.availability.abroad, value: a.openToAbroad ? t.availability.yes : t.availability.no },
+    {
+      label: t.availability.from,
+      value:
+        a.availableFrom === null
+          ? null
+          : new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+              new Date(`${a.availableFrom}T00:00:00Z`),
+            ),
+    },
+    { label: t.availability.contract, value: a.contractStatus },
+    { label: t.availability.regions, value: a.regions },
+  ];
+}

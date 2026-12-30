@@ -1,0 +1,312 @@
+.section {
+  padding-block: var(--section);
+}
+
+.inner {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lilac {
+  background: var(--lilac);
+}
+
+.title {
+  font-size: var(--size-title);
+  max-width: 16ch;
+}
+
+.lead {
+  margin-top: 1.25rem;
+  max-width: 46ch;
+  font-size: var(--size-lead);
+  color: var(--ink-soft);
+}
+
+.subtitle {
+  font-size: var(--size-subtitle);
+}
+
+/* Opening */
+.opening {
+  position: relative;
+  overflow: hidden;
+}
+
+.openingGrid {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.name {
+  font-size: var(--size-hero);
+  line-height: 0.9;
+  margin-left: -0.04em;
+}
+
+.role {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: var(--size-subtitle);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--violet);
+}
+
+.openingIntro {
+  margin-top: 1.1rem;
+  max-width: 34ch;
+  font-size: var(--size-lead);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.openingScene {
+  width: 112%;
+  margin-inline: -6%;
+}
+
+@media (min-width: 60rem) {
+  .openingGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .openingScene {
+    width: 116%;
+    margin: -1.5rem -14% -2.5rem -2%;
+  }
+}
+
+/* Key facts, along a painted line */
+.facts {
+  border-top: var(--line) solid var(--violet);
+}
+
+.factsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  padding-block: 1.5rem;
+}
+
+.factsList dt {
+  font-size: var(--size-small);
+  color: var(--ink-soft);
+}
+
+.factsList dd {
+  margin-top: 0.15rem;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+@media (min-width: 48rem) {
+  .factsList {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Two columns, one of them a scene */
+.split {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+
+  .splitWide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .sceneFirst > :last-child {
+    order: -1;
+  }
+}
+
+/* Rows of facts */
+.rows {
+  margin-top: 2.25rem;
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--lilac-deep);
+}
+
+.rows dt {
+  color: var(--ink-soft);
+}
+
+.rows dd {
+  text-align: right;
+  font-weight: 600;
+}
+
+.blockTitle {
+  margin-top: 2.75rem;
+  font-size: var(--size-subtitle);
+}
+
+.blockTitle + .rows {
+  margin-top: 0.75rem;
+}
+
+.note {
+  margin-top: 0.75rem;
+  font-size: var(--size-small);
+  color: var(--ink-soft);
+}
+
+/* How I play */
+.playHead {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+@media (min-width: 60rem) {
+  .playHead {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+}
+
+.values {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding: 0;
+  list-style: none;
+}
+
+.values p {
+  margin-top: 0.6rem;
+  max-width: 40ch;
+}
+
+@media (min-width: 48rem) {
+  .values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+}
+
+/* Video */
+.videoFrame {
+  position: relative;
+  margin-top: 2.5rem;
+}
+
+.caption {
+  margin-top: 1.25rem;
+}
+
+/* Career */
+.careerScene {
+  margin-top: 2.5rem;
+}
+
+.entries {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.entries > li {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--lilac-deep);
+}
+
+@media (min-width: 48rem) {
+  .entries > li {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+/* Gallery: one large view, two smaller ones beside it */
+.gallery {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery > :first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+/* References */
+.quotes {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.quotes blockquote {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--display);
+  font-size: var(--size-subtitle);
+  line-height: 1.35;
+}
+
+.quotes figcaption {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 60rem) {
+  .quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Contact: the whole court turns violet */
+.contact {
+  --focus: var(--floor);
+  background: var(--violet);
+  color: var(--floor);
+}
+
+.contact .lead {
+  color: var(--floor);
+}
+
+.contactScene {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 60rem) {
+  .contactGrid {
+    align-items: start;
+  }
+}

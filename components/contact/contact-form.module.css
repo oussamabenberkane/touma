@@ -1,0 +1,63 @@
+.form {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--floor);
+  color: var(--ink);
+}
+
+.title {
+  font-size: var(--size-subtitle);
+}
+
+.notice {
+  margin-top: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 2px dashed var(--violet);
+}
+
+.fields {
+  min-width: 0;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-bottom: 2px solid var(--violet);
+  border-radius: 0;
+  background: var(--lilac);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.fields:disabled input,
+.fields:disabled textarea {
+  border-bottom-style: dashed;
+  cursor: not-allowed;
+}
+
+.fields button:disabled {
+  background: var(--lilac-deep);
+  border-color: var(--lilac-deep);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}

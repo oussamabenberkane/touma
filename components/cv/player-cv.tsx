@@ -21,8 +21,8 @@ export function PlayerCv({ content, t, locale }: SectionProps) {
         {player.jerseyNumber === null ? null : (
           <p className={styles.number}>
             <span className={styles.numberLabel}>{t.facts.number}</span> {player.jerseyNumber}
-            <svg viewBox="-1.1 -1.1 2.2 2.2" className={styles.ball} aria-hidden="true">
-              <Ball r={1} />
+            <svg viewBox="-22 -22 44 44" className={styles.ball} aria-hidden="true">
+              <Ball r={20} />
             </svg>
           </p>
         )}

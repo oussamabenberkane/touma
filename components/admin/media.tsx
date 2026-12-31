@@ -35,12 +35,12 @@ export function MediaManager({ media, canUpload }: { media: StoredMedia[]; canUp
         </p>
       )}
       <section className={styles.mediaPart}>
-        <h2 className={styles.groupTitle}>Photo d’accueil</h2>
+        <h2 className={styles.groupTitle}>Photo du profil</h2>
         {hero ? (
           <List items={[hero]} />
         ) : (
           <p className={styles.empty}>
-            Le haut du site montre l’animation du terrain. Pour y mettre une photo, ajoute-la plus bas, puis choisis « Mettre en accueil ».
+            La partie « Mon profil » montre la photo choisie à la création du site. Pour la remplacer, ajoute une photo plus bas, puis choisis « Mettre dans le profil ».
           </p>
         )}
       </section>
@@ -271,7 +271,7 @@ function List({ items }: { items: StoredMedia[] }) {
               ) : null}
               {item.kind === "photo" ? (
                 <button type="button" className={styles.tool} disabled={pending} onClick={() => run(() => setHero(item.hero ? null : item.id))}>
-                  {item.hero ? "Remettre dans la galerie" : "Mettre en accueil"}
+                  {item.hero ? "Remettre dans la galerie" : "Mettre dans le profil"}
                 </button>
               ) : null}
               <button type="button" className={styles.tool} disabled={pending} onClick={() => run(() => setHidden(item.id, !item.hidden))}>

@@ -89,7 +89,7 @@ Touma and clubs in: Vercel project, Settings, Deployment Protection, change "All
 
 ### Her photo (`components/portrait/`)
 
-- `PhotoHero`, in Profile, shows `assets/photos/touma-portrait.jpg`, or the photo marked "Photo d'accueil" in
+- `PhotoHero`, in Profile, shows `assets/photos/touma-portrait.jpg`, or the photo marked "Photo du profil" in
   the admin. Pressing it sends the ball across, which turns it into her 3D avatar and back.
 - The 3D (`portrait` scene) is downloaded at the first press only. With reduced motion or without WebGL it
   swaps to `assets/photos/touma-avatar.webp`: render that again when the avatar changes.

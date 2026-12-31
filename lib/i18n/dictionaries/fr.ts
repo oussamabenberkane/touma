@@ -58,6 +58,8 @@ export const fr = {
     abroad: "Clubs à l’étranger",
     yes: "Ouverte aux propositions",
     no: "Pas en ce moment",
+    when: "Disponible",
+    now: "Immédiatement",
     from: "Disponible à partir du",
     contract: "Situation actuelle",
     regions: "Pays ou régions",

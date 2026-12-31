@@ -60,6 +60,8 @@ export const en: Dictionary = {
     abroad: "Clubs abroad",
     yes: "Open to offers",
     no: "Not at the moment",
+    when: "Available",
+    now: "Immediately",
     from: "Available from",
     contract: "Current situation",
     regions: "Countries or regions",

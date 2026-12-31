@@ -18,6 +18,8 @@ export interface PlayerFacts {
   /** The year only. An age would go stale. */
   birthYear: number | null;
   nationality: string | null;
+  /** ISO 3166 country code behind `nationality`, for structured data. */
+  nationalityCode: string | null;
   languages: string[] | null;
 }
 
@@ -48,6 +50,8 @@ export interface MediaVideo {
 export interface Availability {
   /** Confirmed: she is looking for a club abroad. */
   openToAbroad: boolean;
+  /** True wins over `availableFrom`. */
+  availableNow: boolean;
   /** ISO date, YYYY-MM-DD. */
   availableFrom: string | null;
   contractStatus: string | null;

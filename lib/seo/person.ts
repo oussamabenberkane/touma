@@ -22,9 +22,14 @@ export function personJsonLd(content: SiteContent, t: Dictionary, locale: Locale
       ...(player.heightCm === null
         ? {}
         : { height: { "@type": "QuantitativeValue", value: player.heightCm, unitCode: "CMT" } }),
-      ...(player.nationality === null
+      ...(player.nationalityCode === null
         ? {}
-        : { nationality: { "@type": "Country", name: player.nationality } }),
+        : {
+            nationality: {
+              "@type": "Country",
+              name: new Intl.DisplayNames(locale, { type: "region" }).of(player.nationalityCode),
+            },
+          }),
       ...(player.languages === null ? {} : { knowsLanguage: player.languages }),
       ...(media.hero === null ? {} : { image: absoluteUrl(media.hero.src) }),
     },

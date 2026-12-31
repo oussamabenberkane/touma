@@ -36,7 +36,7 @@ export function Opening({ content, t, locale }: SectionProps) {
       <div className={styles.inner}>
         <div className={styles.facts}>
           <FactList
-            facts={keyFacts(player, t, locale)}
+            facts={keyFacts(content, t, locale)}
             pending={t.pending}
             className={styles.factsList}
             label={t.hero.factsLabel}

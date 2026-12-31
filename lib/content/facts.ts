@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import { format, type Dictionary } from "@/lib/i18n";
-import type { Availability, PlayerFacts, SeasonStats } from "./types";
+import type { Availability, PlayerFacts, SeasonStats, SiteContent } from "./types";
 
 /** A labelled value ready to show. `null` renders as a marked placeholder. */
 export interface Fact {
@@ -19,14 +19,30 @@ function decimal(value: number | null, locale: Locale, digits: number): string |
   return value === null ? null : number(locale, digits).format(value);
 }
 
-/** What a scout looks for first. */
-export function keyFacts(player: PlayerFacts, t: Dictionary, locale: Locale): Fact[] {
+function availableFact(a: Availability, t: Dictionary, locale: Locale): Fact {
+  if (a.availableNow) return { label: t.availability.when, value: t.availability.now };
+  return {
+    label: t.availability.from,
+    value:
+      a.availableFrom === null
+        ? null
+        : new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+            new Date(`${a.availableFrom}T00:00:00Z`),
+          ),
+  };
+}
+
+/** What a scout looks for first. The attack reach joins in once it is measured. */
+export function keyFacts({ player, availability }: SiteContent, t: Dictionary, locale: Locale): Fact[] {
   return [
     { label: t.facts.number, value: player.jerseyNumber === null ? null : String(player.jerseyNumber) },
-    { label: t.facts.position, value: t.position[player.position] },
     { label: t.facts.height, value: metres(player.heightCm, locale) },
-    { label: t.facts.attackReach, value: metres(player.attackReachCm, locale) },
-    { label: t.facts.blockReach, value: metres(player.blockReachCm, locale) },
+    ...(player.attackReachCm === null
+      ? []
+      : [{ label: t.facts.attackReach, value: metres(player.attackReachCm, locale) }]),
+    { label: t.facts.birthYear, value: player.birthYear === null ? null : String(player.birthYear) },
+    { label: t.facts.nationality, value: player.nationality },
+    availableFact(availability, t, locale),
   ];
 }
 
@@ -60,15 +76,7 @@ export function seasonLabel(stats: SeasonStats, t: Dictionary): string | null {
 export function availabilityFacts(a: Availability, t: Dictionary, locale: Locale): Fact[] {
   return [
     { label: t.availability.abroad, value: a.openToAbroad ? t.availability.yes : t.availability.no },
-    {
-      label: t.availability.from,
-      value:
-        a.availableFrom === null
-          ? null
-          : new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
-              new Date(`${a.availableFrom}T00:00:00Z`),
-            ),
-    },
+    availableFact(a, t, locale),
     { label: t.availability.contract, value: a.contractStatus },
     { label: t.availability.regions, value: a.regions },
   ];

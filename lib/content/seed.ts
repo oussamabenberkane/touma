@@ -1,5 +1,13 @@
 import type { Locale } from "@/lib/i18n/config";
-import type { EditableCopy, SiteContent } from "./types";
+import type { CareerEntry, EditableCopy, SiteContent } from "./types";
+
+const club = (period: string, name: string): CareerEntry => ({
+  id: `${name}-${period}`.toLowerCase(),
+  period,
+  club: name,
+  level: null,
+  note: null,
+});
 
 /** Facts that read the same in every language. Unknown stays `null`. */
 const shared = {
@@ -7,14 +15,13 @@ const shared = {
     name: "Touma",
     jerseyNumber: 5,
     position: "middleBlocker",
-    heightCm: null,
+    heightCm: 183,
     standingReachCm: null,
     attackReachCm: null,
     blockReachCm: null,
     dominantHand: null,
-    birthYear: null,
-    nationality: null,
-    languages: null,
+    birthYear: 2008,
+    nationalityCode: "DZ",
   },
   stats: {
     season: null,
@@ -26,26 +33,41 @@ const shared = {
   media: { hero: null, video: null, gallery: [] },
   availability: {
     openToAbroad: true,
+    availableNow: true,
     availableFrom: null,
-    contractStatus: null,
     regions: null,
   },
-  career: [],
+  // Most recent first.
+  career: [club("2026–2027", "NCB"), club("2019–2026", "OCA"), club("2017–2019", "USPA")],
   awards: [],
   references: [],
-} satisfies Omit<SiteContent, "copy">;
+} as const;
+
+/** Facts whose wording changes with the language. */
+const localized: Record<Locale, { nationality: string; languages: string[]; contractStatus: string }> = {
+  fr: {
+    nationality: "Algérienne",
+    languages: ["Français", "Anglais", "Kabyle", "Italien"],
+    contractStatus: "Au NCB, saison 2026–2027",
+  },
+  en: {
+    nationality: "Algerian",
+    languages: ["French", "English", "Kabyle", "Italian"],
+    contractStatus: "At NCB, 2026–2027 season",
+  },
+};
 
 /**
  * First person, feminine. The "play" copy polishes Touma's own words:
  * « Le jeu collectif et l'esprit d'équipe et la réflexion de second pour
- * trouver une solution ». She still has to approve this wording.
+ * trouver une solution ».
  */
 const copy: Record<Locale, EditableCopy> = {
   fr: {
     heroIntro:
-      "Je joue au volley en salle, au centre du filet, et je cherche un club à l’étranger.",
+      "J’ai une seconde pour lire le jeu et trouver la solution. C’est là que je suis à ma place. Disponible immédiatement pour un club à l’étranger.",
     profileIntro:
-      "L’essentiel pour situer une centrale : la taille, les allonges et les chiffres de la saison.",
+      "Centrale de 1,83 m, née en 2008, en club depuis 2017. Et quatre langues pour m’intégrer vite dans une nouvelle équipe.",
     playTitle: "Une seconde pour trouver la solution",
     playIntro:
       "Ce que j’aime dans le volley, c’est le jeu collectif, l’esprit d’équipe et cette seconde de réflexion où il faut trouver une solution.",
@@ -53,32 +75,32 @@ const copy: Record<Locale, EditableCopy> = {
       {
         id: "team-play",
         title: "Le jeu collectif",
-        text: "Un point se construit à plusieurs. Je joue pour que l’action de l’équipe aille au bout.",
+        text: "Un point se gagne à six. Je joue pour que chaque action de l’équipe aille au bout.",
       },
       {
         id: "team-spirit",
         title: "L’esprit d’équipe",
-        text: "Le groupe passe avant moi, dans les bons moments comme dans les autres.",
+        text: "Le groupe passe avant moi, dans les bons moments comme dans les plus difficiles.",
       },
       {
         id: "split-second",
         title: "La réflexion en une seconde",
-        text: "Le ballon arrive, le jeu change. J’ai une seconde pour lire la situation et trouver la solution.",
+        text: "Le jeu change, le ballon arrive. Je lis la situation, je choisis, je trouve la solution.",
       },
     ],
-    availabilityIntro: "Je suis ouverte aux projets de clubs à l’étranger.",
+    availabilityIntro: "Je suis disponible immédiatement et ouverte aux projets de clubs à l’étranger.",
     contactIntro:
-      "Vous cherchez une centrale ? Parlez-moi de votre club et de votre projet.",
+      "Vous cherchez une centrale ? Parlez-moi de votre club, de votre équipe et de votre projet.",
     cvSummary:
-      "Centrale en volley en salle, je cherche un club à l’étranger. Mon jeu repose sur le collectif, l’esprit d’équipe et la capacité à trouver une solution en une seconde.",
+      "Centrale de 1,83 m, je joue en club depuis 2017 et je parle quatre langues. Mes forces : le jeu collectif, l’esprit d’équipe et la réflexion pour trouver la solution en une seconde. Disponible immédiatement pour un club à l’étranger.",
     seoDescription:
-      "Touma, numéro 5, centrale en volley en salle, cherche un club à l’étranger. Profil, façon de jouer, disponibilité et contact.",
+      "Touma, centrale de 1,83 m, Algérienne, née en 2008. Disponible immédiatement pour un club de volley à l’étranger. Profil, parcours, CV et contact.",
   },
   en: {
     heroIntro:
-      "I play indoor volleyball in the middle of the net, and I am looking for a club abroad.",
+      "I have one second to read the play and find the solution. That is where I belong. Available immediately for a club abroad.",
     profileIntro:
-      "The essentials for placing a middle blocker: height, reaches and the season’s numbers.",
+      "A 1.83 m middle blocker, born in 2008, in club volleyball since 2017. And four languages to settle quickly into a new team.",
     playTitle: "One second to find the solution",
     playIntro:
       "What I love about volleyball is team play, team spirit and that split second of thinking when you have to find a solution.",
@@ -86,29 +108,39 @@ const copy: Record<Locale, EditableCopy> = {
       {
         id: "team-play",
         title: "Team play",
-        text: "A point is built together. I play so that the team’s action goes all the way.",
+        text: "It takes six to win a point. I play so that every team action goes all the way.",
       },
       {
         id: "team-spirit",
         title: "Team spirit",
-        text: "The group comes before me, in the good moments and in the others.",
+        text: "The group comes before me, in the good moments and in the hardest ones.",
       },
       {
         id: "split-second",
         title: "Split-second thinking",
-        text: "The ball arrives, the play changes. I have one second to read the situation and find the solution.",
+        text: "The play changes, the ball arrives. I read the situation, I choose, I find the solution.",
       },
     ],
-    availabilityIntro: "I am open to projects with clubs abroad.",
+    availabilityIntro: "I am available immediately and open to projects with clubs abroad.",
     contactIntro:
-      "Are you looking for a middle blocker? Tell me about your club and your project.",
+      "Are you looking for a middle blocker? Tell me about your club, your team and your project.",
     cvSummary:
-      "Indoor middle blocker looking for a club abroad. My game rests on team play, team spirit and the ability to find a solution in a split second.",
+      "A 1.83 m middle blocker, I have played in clubs since 2017 and I speak four languages. My strengths: team play, team spirit and the split-second thinking that finds the solution. Available immediately for a club abroad.",
     seoDescription:
-      "Touma, number 5, indoor volleyball middle blocker, is looking for a club abroad. Profile, playing style, availability and contact.",
+      "Touma, 1.83 m middle blocker, Algerian, born in 2008. Available immediately for a volleyball club abroad. Profile, career, CV and contact.",
   },
 };
 
 export function getSeedContent(locale: Locale): SiteContent {
-  return { ...shared, copy: copy[locale] };
+  const { nationality, languages, contractStatus } = localized[locale];
+  return {
+    ...shared,
+    player: { ...shared.player, nationality, languages },
+    availability: { ...shared.availability, contractStatus },
+    media: { ...shared.media, gallery: [...shared.media.gallery] },
+    career: [...shared.career],
+    awards: [...shared.awards],
+    references: [...shared.references],
+    copy: copy[locale],
+  };
 }

@@ -1,13 +1,13 @@
 "use client";
 
 import { advance, createRoot, extend, useFrame, type ReconcilerRoot } from "@react-three/fiber";
-import { useRef, useState, useSyncExternalStore, type ComponentType } from "react";
+import { Suspense, lazy, useRef, useState, useSyncExternalStore, type ComponentType } from "react";
 import {
   BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, DirectionalLight, Group, HemisphereLight,
   InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, OrthographicCamera, PCFShadowMap,
   PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, Scene, ShadowMaterial, WebGLRenderer,
 } from "three";
-import { getGame } from "../game/game-store";
+import { breakGame, isGameMoving } from "../game/game-store";
 import type { SceneId } from "../scene-slot";
 import {
   CONTINUOUS, allSlots, getMounted, getServerMounted, isPaused, setFailed, setKick, subscribe, type Slot,
@@ -18,7 +18,6 @@ import { AvailabilityScene } from "./scenes/availability";
 import { CareerScene } from "./scenes/career";
 import { ContactScene } from "./scenes/contact";
 import { GalleryScene } from "./scenes/gallery";
-import { GameScene } from "./scenes/game";
 import { OpeningScene } from "./scenes/opening";
 import { PlayScene } from "./scenes/play";
 import { StatsScene } from "./scenes/stats";
@@ -30,6 +29,16 @@ extend({
   InstancedMesh, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, OrthographicCamera,
   PlaneGeometry, RingGeometry, Scene, ShadowMaterial,
 });
+
+/** A download of its own, asked for only when the visitor starts the game. */
+const GameScene = lazy(() =>
+  import("./scenes/game").then<{ default: ComponentType }, { default: ComponentType }>(
+    (module) => ({ default: module.GameScene }),
+    () => {
+      breakGame();
+      return { default: () => null };
+    },
+  ));
 
 const scenes: Record<SceneId, ComponentType> = {
   opening: OpeningScene, stats: StatsScene, play: PlayScene, video: VideoScene, availability: AvailabilityScene,
@@ -90,13 +99,14 @@ function SlotScene({ slot }: { slot: Slot }) {
   const [camera] = useState(() => new PerspectiveCamera(30, 1, 0.5, 80));
   const Content = scenes[slot.id];
   useFrame(() => {
-    if (slot.drawing && scene.current) paintSlot(slot, scene.current, camera);
+    // Empty while its code is still loading: the still picture stays until then.
+    if (slot.drawing && scene.current?.children.length) paintSlot(slot, scene.current, camera);
   }, 1);
   return (
     <SlotContext value={slot}>
       <CameraContext value={camera}>
         <scene ref={scene}>
-          <Content />
+          <Suspense fallback={null}><Content /></Suspense>
         </scene>
       </CameraContext>
     </SlotContext>
@@ -195,7 +205,7 @@ function update(state: Live, now: number): boolean {
       slot.spinSpeed = damp(slot.spinSpeed, 0, 1.8, dt);
     }
     if (Math.abs(before - slot.scroll - slot.yaw - slot.pitch - slot.spin) > 0.0002) slot.wake = Math.max(slot.wake, now + 120);
-    const playing = slot.id === "game" && getGame().phase === "playing";
+    const playing = slot.id === "game" && isGameMoving();
     const alive = playing || (CONTINUOUS.has(slot.id) && !paused);
     slot.drawing = slot.near && slot.visible && (alive || now < slot.wake || slot.el.dataset.live !== "true");
     slot.dt = dt;

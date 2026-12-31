@@ -12,6 +12,13 @@
   --focus: var(--violet);
   --alert: #a5123c; /* Errors and deletion, in the admin and the form. */
 
+  /* The players in the block game only */
+  --skin-light: #e2b295;
+  --skin-medium: #c08a66;
+  --skin-deep: #8a5a40;
+  --hair-dark: #2b1c26;
+  --hair-brown: #5a3a2c;
+
   /* Type */
   --display: var(--font-display), "Bodoni 72", Didot, Georgia, serif;
   --text: var(--font-text), "Segoe UI", system-ui, sans-serif;

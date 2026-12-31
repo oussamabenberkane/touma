@@ -7,41 +7,89 @@ import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
 import { canRender, hasFailed, no, subscribe } from "../store";
 import styles from "./block-game.module.css";
 import {
-  TOTAL, getGame, jump, moveTo, startGame, step, stopGame, subscribeGame, type Game, type Lane,
+  TOTAL, getGame, idleGame, isGameBroken, jump, moveTo, startGame, step, stopGame, subscribeGame, type Game,
 } from "./game-store";
 
-const idle: Game = { phase: "idle", played: 0, score: 0, last: null };
-const serverGame = () => idle;
+const serverGame = () => idleGame;
 
-const laneAt = (event: PointerEvent<HTMLElement>): Lane => {
+/** The picture covers about this many metres of net. */
+const NET_IN_VIEW = 6.8;
+const follow = (event: PointerEvent<HTMLElement>) => {
   const { left, width } = event.currentTarget.getBoundingClientRect();
-  return (Math.max(0, Math.min(2, Math.floor(((event.clientX - left) / width) * 3))) - 1) as Lane;
+  moveTo(((event.clientX - left) / width - 0.5) * NET_IN_VIEW, event.pointerType === "mouse");
 };
+/** A finger that lifts asks for a jump once she has arrived. */
+const TOUCH_PATIENCE = 0.9;
+
+const fill = (text: string, game: Game) =>
+  text.replace(/\{(\w+)\}/g, (_, key: string) => String({ ...game, total: TOTAL }[key as "total"]));
+
+function explain(t: Dictionary["game"], { last, lane }: Game) {
+  if (!last) return "";
+  return last === "spot" ? [t.missed.left, t.missed.middle, t.missed.right][lane + 1] : t.outcomes[last];
+}
 
 /** `children` is the scene slot. The words, score and buttons stay in the page. */
 export function BlockGame({ t, children }: { t: Dictionary["game"]; children: ReactNode }) {
   const game = useSyncExternalStore(subscribeGame, getGame, serverGame);
-  const failed = useSyncExternalStore(subscribe, hasFailed, no);
+  const noWebgl = useSyncExternalStore(subscribe, hasFailed, no);
+  const broken = useSyncExternalStore(subscribeGame, isGameBroken, no);
   const stage = useRef<HTMLDivElement>(null);
+  const finger = useRef<number | null>(null);
+  const stopped = useRef(false);
   const playing = game.phase === "playing";
-  const score = t.score.replace("{score}", String(game.score)).replace("{total}", String(TOTAL));
+  const done = game.phase === "done";
+  const waiting = game.phase === "idle";
+  const loading = game.phase === "loading";
+
+  const status = noWebgl ? t.unavailable
+    : broken ? t.broken
+    : loading ? t.loading
+    : done ? fill(t.result, game)
+    : (playing && explain(t, game)) || t.ready;
 
   const start = () => {
     if (!canRender()) return;
     startGame();
+    finger.current = null;
     stage.current?.focus({ preventScroll: true });
     stage.current?.scrollIntoView({ block: "nearest" });
   };
 
+  const stop = () => {
+    stopped.current = true;
+    stopGame();
+  };
+  /** After a stop the keyboard is back where it began. */
+  const backToStart = (button: HTMLButtonElement | null) => {
+    if (button && stopped.current) button.focus({ preventScroll: true });
+    if (button) stopped.current = false;
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!playing) return;
+    if (!playing && !loading) return;
     if (event.key === "ArrowLeft") step(-1);
     else if (event.key === "ArrowRight") step(1);
     else if (event.key === " " || event.key === "ArrowUp") {
       if (!event.repeat) jump();
-    } else if (event.key === "Escape") stopGame();
+    } else if (event.key === "Escape") stop();
     else return;
     event.preventDefault();
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
+    if (!playing || event.button !== 0 || !event.isPrimary) return;
+    follow(event);
+    if (event.pointerType === "mouse") jump();
+    else finger.current = event.pointerId;
+  };
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (playing && (event.pointerType === "mouse" || event.pointerId === finger.current)) follow(event);
+  };
+  const onPointerUp = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerId !== finger.current) return;
+    finger.current = null;
+    if (playing) jump(TOUCH_PATIENCE);
   };
 
   return (
@@ -49,51 +97,53 @@ export function BlockGame({ t, children }: { t: Dictionary["game"]; children: Re
       <div>
         <h2 id="game-title" className={styles.title}>{t.title}</h2>
         <p className={styles.intro}>{t.intro}</p>
+        <h3 className={styles.subtitle}>{t.read.title}</h3>
         <ul className={styles.how}>
-          <li>{t.mouse}</li>
-          <li>{t.touch}</li>
-          <li>{t.keyboard}</li>
+          <li>{t.read.front}</li>
+          <li>{t.read.quick}</li>
+          <li>{t.read.back}</li>
         </ul>
-        <div className={styles.actions}>
-          {failed ? (
-            <p>{t.unavailable}</p>
-          ) : playing ? (
-            <button type="button" className={`${ui.button} ${ui.quiet}`} onClick={stopGame}>{t.stop}</button>
-          ) : (
-            <button type="button" className={`${ui.button} ${game.phase === "done" ? ui.quiet : ui.primary}`} onClick={start}>
-              {game.phase === "done" ? t.again : t.start}
-            </button>
-          )}
-          {game.phase === "done" ? (
-            <Link href="#contact" className={`${ui.button} ${ui.primary}`}>{t.contact}</Link>
-          ) : null}
-        </div>
+        <ul className={`${styles.how} ${styles.controls}`}>
+          <li className={styles.fine}>{t.mouse}</li>
+          <li className={styles.coarse}>{t.touch}</li>
+          <li className={styles.fine}>{t.keyboard}</li>
+        </ul>
       </div>
       <div>
         <div
           ref={stage}
           role="group"
           aria-label={t.label}
-          tabIndex={playing ? 0 : -1}
+          tabIndex={waiting ? -1 : 0}
           data-playing={playing}
           className={styles.stage}
           onKeyDown={onKeyDown}
-          onPointerMove={(event) => {
-            if (playing && event.pointerType === "mouse") moveTo(laneAt(event));
-          }}
-          onPointerDown={(event) => {
-            if (!playing || event.button !== 0) return;
-            moveTo(laneAt(event));
-            jump();
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => {
+            finger.current = null;
           }}
         >
           {children}
+          {waiting && !noWebgl && !broken ? (
+            <button ref={backToStart} type="button" className={`${ui.button} ${ui.primary} ${styles.start}`} onClick={start}>{t.start}</button>
+          ) : null}
         </div>
-        <p className={styles.score} aria-live="polite">
-          {game.phase === "idle"
-            ? t.ready
-            : `${game.last && playing ? `${t.outcomes[game.last]} ` : ""}${score}`}
-        </p>
+        <div className={styles.score} aria-live="polite">
+          <p className={styles.verdict}>{status}</p>
+          {playing && game.played > 0 ? <p className={styles.count}>{fill(t.score, game)}</p> : null}
+        </div>
+        <div className={styles.actions}>
+          {done ? (
+            <>
+              <Link href="#contact" className={`${ui.button} ${ui.primary}`}>{t.contact}</Link>
+              <button type="button" className={`${ui.button} ${ui.quiet}`} onClick={start}>{t.again}</button>
+            </>
+          ) : waiting ? null : (
+            <button type="button" className={`${ui.button} ${ui.quiet}`} onClick={stop}>{t.stop}</button>
+          )}
+        </div>
       </div>
     </div>
   );

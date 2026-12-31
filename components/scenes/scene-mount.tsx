@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useEffect, useRef, useSyncExternalStore } from "react";
-import { getGame, subscribeGame } from "./game/game-store";
+import { breakGame, getGame, subscribeGame } from "./game/game-store";
 import { LabelContext } from "./scene-labels";
 import type { SceneId } from "./scene-slot";
 import styles from "./scene-slot.module.css";
@@ -86,9 +86,10 @@ export function SceneMount({ id, variant }: { id: SceneId; variant: number }) {
   const labels = use(LabelContext);
   const paused = useSyncExternalStore(subscribe, isPaused, no);
   const motion = useSyncExternalStore(subscribeMotion, motionAllowed, no);
-  // The game is something the visitor starts, so it may move even with reduced motion.
-  const playing = useSyncExternalStore(subscribeGame, () => getGame().phase !== "idle", no);
-  const enabled = motion || (id === "game" && playing);
+  // The game waits for its button: nothing is downloaded or drawn before. Because the
+  // visitor starts it, it may move even with reduced motion.
+  const opened = useSyncExternalStore(subscribeGame, () => getGame().phase !== "idle", no);
+  const enabled = id === "game" ? opened : motion;
 
   useEffect(() => {
     const el = canvas.current?.closest<HTMLElement>("[data-scene]");
@@ -113,6 +114,7 @@ export function SceneMount({ id, variant }: { id: SceneId; variant: number }) {
           })
           .catch(() => {
             // The still picture stays: nothing on the page depends on the scene.
+            if (id === "game") breakGame();
           });
       },
       { rootMargin: "60% 0px" },

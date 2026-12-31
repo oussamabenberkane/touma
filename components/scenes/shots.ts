@@ -7,5 +7,5 @@ export interface Shot extends CameraOptions {
 
 /** The game, from behind the blocker. */
 export const GAME_SHOT: Shot = {
-  eye: [-7.6, 3.7, 0], target: [0, 1.7, 0], focal: 800, center: [400, 320], view: [800, 600],
+  eye: [-6.7, 2.7, 0], target: [1, 1.7, 0], focal: 905, center: [400, 318], view: [800, 600],
 };

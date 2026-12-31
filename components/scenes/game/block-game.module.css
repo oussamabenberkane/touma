@@ -22,33 +22,92 @@
   color: var(--ink-soft);
 }
 
+.subtitle {
+  margin-top: 1.75rem;
+  font-size: var(--size-subtitle);
+}
+
 .how {
-  margin: 1.5rem 0 0;
+  margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.controls {
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+/* Only the controls this device has. */
+.coarse {
+  display: none;
+}
+
+@media (any-pointer: coarse) {
+  .coarse {
+    display: list-item;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .fine {
+    display: none;
+  }
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  /* Room for the buttons, so nothing moves when they come and go. */
+  min-height: 3.25rem;
+  margin-top: 0.5rem;
 }
 
 .stage {
+  position: relative;
+  /* Starting the game brings the picture and the score below it into view. */
+  scroll-margin: calc(var(--header) + 0.5rem) 0 9rem;
   user-select: none;
 }
 
+/* Sideways slides move the player, vertical ones still scroll the page. */
 .stage[data-playing="true"] {
-  touch-action: manipulation;
+  touch-action: pan-y;
   cursor: pointer;
 }
 
+/* A taller picture on phones, so the players are large enough to read. */
+@media (max-width: 48rem) {
+  .stage > [data-scene="game"] {
+    aspect-ratio: 1 / 1 !important;
+  }
+}
+
+.start {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  min-height: 3.5rem;
+  padding-inline: 2rem;
+  font-size: var(--size-lead);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
 .score {
-  min-height: 2.2em;
+  min-height: 5.5rem;
   margin-top: 1rem;
+}
+
+.verdict {
   font-family: var(--display);
   font-size: var(--size-subtitle);
   line-height: 1.2;
   color: var(--violet);
+}
+
+.count {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
 }

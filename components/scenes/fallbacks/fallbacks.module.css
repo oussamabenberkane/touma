@@ -21,3 +21,9 @@
     offset-distance: 0%;
   }
 }
+
+/* Square on phones: keep the block, let the empty side go. */
+.photo {
+  object-fit: cover;
+  object-position: 12% 50%;
+}

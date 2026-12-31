@@ -1,26 +1,27 @@
-/** Read, move, block: ten balls, three spots. Rules only; the scene draws them. */
-export type Outcome = "block" | "early" | "late" | "spot";
+/** The score and the visitor's input. The rally itself is in three/game and loads later. */
+export type Outcome = "block" | "touch" | "out" | "early" | "late" | "spot" | "net";
+/** Where the setter sends the ball, seen from behind the block: left, middle, right. */
 export type Lane = -1 | 0 | 1;
 
 export interface Game {
-  phase: "idle" | "playing" | "done";
-  /** Balls already decided, and how many were blocked. */
+  /** "loading": the visitor asked for the game and its code is on the way. */
+  phase: "idle" | "loading" | "playing" | "done";
+  /** Balls already decided, how many were blocked, and how many a teammate kept in play. */
   played: number;
-  score: number;
+  blocks: number;
+  touches: number;
   last: Outcome | null;
+  /** Where that ball went. */
+  lane: Lane;
 }
 
 export const TOTAL = 10;
-export const JUMP = 0.75;
-export const LANE_WIDTH = 2.5;
-const TOSS = 1.3;
-const REST = 1.4;
-const setTime = (round: number) => 1.35 - round * 0.04;
+/** How far along the net she may move, and where the arrow keys take her. */
+export const REACH = 2.75;
+const STOPS = [-REACH, 0, REACH];
 
-/** Changes every frame, so it is read directly and never through React. */
-const live = { t: 0, target: 0 as Lane, lane: 0 as Lane, z: 0, jump: -1, jumped: false, outcome: null as Outcome | null };
-
-let game: Game = { phase: "idle", played: 0, score: 0, last: null };
+const fresh: Game = { phase: "idle", played: 0, blocks: 0, touches: 0, last: null, lane: 0 };
+let game: Game = fresh;
 const listeners = new Set<() => void>();
 const update = (next: Partial<Game>) => {
   game = { ...game, ...next };
@@ -32,54 +33,62 @@ export const subscribeGame = (listener: () => void) => {
   return () => void listeners.delete(listener);
 };
 export const getGame = () => game;
-export const getLive = (): Readonly<typeof live> => live;
-export const timing = () => {
-  const hit = TOSS + setTime(Math.min(game.played, TOTAL - 1) - (live.outcome ? 1 : 0));
-  return { toss: TOSS, hit, end: hit + REST };
+export const idleGame = fresh;
+
+/** Read every frame, so it never goes through React. */
+const input = { run: 0, z: 0, jump: 0, held: false };
+export const getInput = (): Readonly<typeof input> => input;
+export const takeJump = () => {
+  input.jump = 0;
 };
 
-const nextBall = () => {
-  Object.assign(live, {
-    t: 0, target: (Math.floor(Math.random() * 3) - 1) as Lane, jumped: false, outcome: null,
-  });
-};
+/** The players finish their movement after the last ball. */
+let restless = 0;
+export const isGameMoving = () => game.phase === "loading" || game.phase === "playing" || performance.now() < restless;
 
 export function startGame() {
-  Object.assign(live, { lane: 0, z: 0, jump: -1 });
-  nextBall();
-  update({ phase: "playing", played: 0, score: 0, last: null });
+  Object.assign(input, { run: input.run + 1, z: 0, jump: 0, held: false });
+  update({ ...fresh, phase: "loading" });
 }
-export const stopGame = () => update({ phase: "idle", last: null });
+/** Called by the scene once it can be seen. */
+export const beginPlay = () => update({ phase: "playing" });
+export const stopGame = () => update(fresh);
 
-export const moveTo = (lane: Lane) => {
-  live.lane = lane;
-};
-export const step = (by: -1 | 1) => moveTo(Math.max(-1, Math.min(1, live.lane + by)) as Lane);
-export const jump = () => {
-  if (game.phase !== "playing" || live.jump >= 0) return;
-  live.jump = 0;
-  live.jumped = true;
-};
-
-function judge(): Outcome {
-  if (Math.abs(live.z - live.target * LANE_WIDTH) > 0.9) return "spot";
-  if (live.jump >= 0.1 && live.jump <= 0.62) return "block";
-  return live.jump > 0.62 || (live.jump < 0 && live.jumped) ? "early" : "late";
+let broken = false;
+export const isGameBroken = () => broken;
+/** The download failed: back to the picture, with a word about it. */
+export function breakGame() {
+  broken = true;
+  update(fresh);
 }
 
-/** Runs once per drawn frame, so the game waits when it is off screen. */
-export function tick(dt: number) {
-  if (game.phase !== "playing") return;
-  const { hit, end } = timing();
-  live.t += dt;
-  live.z += (live.lane * LANE_WIDTH - live.z) * (1 - Math.exp(-11 * dt));
-  if (live.jump >= 0) live.jump = live.jump + dt > JUMP ? -1 : live.jump + dt;
-  if (!live.outcome && live.t >= hit) {
-    const outcome = judge();
-    live.outcome = outcome;
-    update({ played: game.played + 1, score: game.score + (outcome === "block" ? 1 : 0), last: outcome });
-  } else if (live.outcome && live.t >= end) {
-    if (game.played >= TOTAL) update({ phase: "done" });
-    else nextBall();
-  }
+/** `held`: a mouse keeps pointing there. Keys and fingers let go, and she returns to the middle. */
+export const moveTo = (z: number, held = false) => {
+  input.z = Math.max(-REACH, Math.min(REACH, z));
+  input.held = held;
+};
+export const backToBase = () => {
+  if (!input.held) input.z = 0;
+};
+export const step = (by: -1 | 1) => {
+  const next = by > 0 ? STOPS.find((stop) => stop > input.z + 0.2) : STOPS.findLast((stop) => stop < input.z - 0.2);
+  if (next !== undefined) moveTo(next);
+};
+/** `patience`: seconds the jump may wait for her to get there. */
+export const jump = (patience = 0.3) => {
+  if (game.phase === "playing") input.jump = patience;
+};
+
+export function report(outcome: Outcome, lane: Lane) {
+  update({
+    played: game.played + 1,
+    blocks: game.blocks + (outcome === "block" ? 1 : 0),
+    touches: game.touches + (outcome === "touch" ? 1 : 0),
+    last: outcome,
+    lane,
+  });
+}
+export function finish() {
+  restless = performance.now() + 2500;
+  update({ phase: "done" });
 }

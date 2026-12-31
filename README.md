@@ -41,7 +41,7 @@ npm run admin -- remove her@address.com           # removes access and ends open
 ```
 
 For a forgotten password, run `invite` again with the same address. Links start with
-`NEXT_PUBLIC_SITE_URL`, or `localhost` without it.
+`NEXT_PUBLIC_SITE_URL`: set it to the public address in `.env.local`, otherwise they open `localhost`.
 
 ## The admin (`app/admin/`)
 
@@ -58,8 +58,10 @@ For a forgotten password, run `invite` again with the same address. Links start 
 
 ## Going online
 
-Every push to `main` publishes on Vercel (functions in Frankfurt, beside the database). The
-`vercel.app` address asks for a Vercel login until that protection is removed or a domain is added.
+Every push to `main` publishes on Vercel (functions in Frankfurt, beside the database) at
+`https://touma.vercel.app`. For now every address, the admin included, asks for a Vercel login. To let
+Touma and clubs in: Vercel project, Settings, Deployment Protection, change "All Deployments" to
+"Standard Protection". Search engines stay out until `published` is `true` in `lib/site.ts`.
 
 ## Design tokens (`app/tokens.css`)
 

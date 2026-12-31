@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:setup": "tsx --env-file-if-exists=.env.local scripts/db-setup.ts",
+    "admin": "tsx --env-file-if-exists=.env.local scripts/admin.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -17,6 +19,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "three": "^0.188.0",
     "zod": "^4.6.7"
   },
@@ -28,6 +31,7 @@
     "@types/three": "^0.188.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "tsx": "^4.23.18",
     "typescript": "^5"
   }
 }

@@ -1,6 +1,6 @@
 import {
   Color, DetachedBindMode, DoubleSide, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  PlaneGeometry, Quaternion, RingGeometry, SkinnedMesh, Vector3, CanvasTexture, type PerspectiveCamera,
+  PlaneGeometry, Quaternion, RingGeometry, SkinnedMesh, Sphere, Vector3, CanvasTexture, type PerspectiveCamera,
 } from "three";
 import type { Kit } from "../kit";
 import { athleteGeometry, numberAtlas, numberPatch, type Look } from "./body";
@@ -62,7 +62,9 @@ export class World {
   private readonly ring: Mesh<RingGeometry, MeshBasicMaterial>;
   private readonly mark: Mesh<RingGeometry, MeshBasicMaterial>;
 
-  constructor(k: Kit, lite: boolean) {
+  private frame = 0;
+
+  constructor(k: Kit, private readonly lite: boolean) {
     const { bin, rally } = this;
     this.hall = buildHall(k, bin, lite);
     this.fog = this.hall.fog;
@@ -80,6 +82,8 @@ export class World {
       const dressed = (mesh: SkinnedMesh) => {
         mesh.bind(skeleton, rest);
         mesh.frustumCulled = false;
+        // Only used for sorting; working it out from the pose would be slow.
+        mesh.boundingSphere = new Sphere(new Vector3(), 20);
         this.root.add(mesh);
         return mesh;
       };
@@ -122,6 +126,9 @@ export class World {
       rally.ripple.force = 0;
     }
     hall.net.update(dt * rally.pace);
+    // Phones redraw the shadows every other frame.
+    hall.sun.shadow.autoUpdate = !this.lite;
+    hall.sun.shadow.needsUpdate = this.frame++ % 2 === 0;
     // The light follows the play along the net, in whole steps so shadow edges stay still.
     const z = Math.round(rally.five.z * 0.5);
     hall.sun.position.z = 4.5 + z;

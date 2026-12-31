@@ -303,7 +303,6 @@ export class Athlete {
     for (let i = 0; i < 2; i++) this.arm(i, swing);
     for (let i = 0; i < 2; i++) this.leg(i, flying);
     this.tail(dt);
-    this.skeleton.update();
   }
 
   private arm(i: number, swing: number) {

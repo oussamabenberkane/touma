@@ -94,13 +94,29 @@ function paintSlot(slot: Slot, scene: Scene, camera: PerspectiveCamera) {
   slot.onDrawn();
 }
 
+/** Lets the graphics card prepare the game while the page stays responsive. */
+async function prepare(state: { ready: boolean }, scene: Scene, camera: PerspectiveCamera) {
+  try {
+    await live?.gl.compileAsync(scene, camera);
+  } finally {
+    state.ready = true;
+    resume();
+  }
+}
+
 function SlotScene({ slot }: { slot: Slot }) {
   const scene = useRef<Scene>(null);
   const [camera] = useState(() => new PerspectiveCamera(30, 1, 0.5, 80));
+  const preparing = useRef<{ ready: boolean } | null>(slot.id === "game" ? null : { ready: true });
   const Content = scenes[slot.id];
   useFrame(() => {
     // Empty while its code is still loading: the still picture stays until then.
-    if (slot.drawing && scene.current?.children.length) paintSlot(slot, scene.current, camera);
+    if (!slot.drawing || !scene.current?.children.length) return;
+    if (!preparing.current) {
+      preparing.current = { ready: false };
+      void prepare(preparing.current, scene.current, camera);
+    }
+    if (preparing.current.ready) paintSlot(slot, scene.current, camera);
   }, 1);
   return (
     <SlotContext value={slot}>

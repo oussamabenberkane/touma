@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useEffect, useRef, useSyncExternalStore } from "react";
-import { breakGame, getGame, subscribeGame } from "./game/game-store";
+import { beginPlay, breakGame, getGame, subscribeGame } from "./game/game-store";
 import { LabelContext } from "./scene-labels";
 import type { SceneId } from "./scene-slot";
 import styles from "./scene-slot.module.css";
@@ -98,6 +98,8 @@ export function SceneMount({ id, variant }: { id: SceneId; variant: number }) {
     const slot = newSlot(id, variant, el, canvas.current);
     slot.onDrawn = () => {
       el.dataset.live = "true";
+      // The first ball waits until the visitor can see it.
+      if (id === "game" && getGame().phase === "loading") beginPlay();
     };
     const unregister = register(slot);
     if (isDraggable(id, variant)) listenToDrag(slot, controller.signal);

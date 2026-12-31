@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import ui from "@/components/ui/ui.module.css";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
-import { canRender, hasFailed, no, subscribe } from "../store";
+import { canRender, hasFailed, no, subscribe, wakeUp } from "../store";
 import styles from "./block-game.module.css";
 import {
   TOTAL, getGame, idleGame, isGameBroken, jump, moveTo, startGame, step, stopGame, subscribeGame, type Game,
@@ -51,6 +51,7 @@ export function BlockGame({ t, children }: { t: Dictionary["game"]; children: Re
   const start = () => {
     if (!canRender()) return;
     startGame();
+    wakeUp();
     finger.current = null;
     stage.current?.focus({ preventScroll: true });
     stage.current?.scrollIntoView({ block: "nearest" });

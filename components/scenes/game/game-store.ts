@@ -50,7 +50,7 @@ export function startGame() {
   Object.assign(input, { run: input.run + 1, z: 0, jump: 0, held: false });
   update({ ...fresh, phase: "loading" });
 }
-/** Called by the scene once it can be seen. */
+/** Called once the scene can be seen. */
 export const beginPlay = () => update({ phase: "playing" });
 export const stopGame = () => update(fresh);
 

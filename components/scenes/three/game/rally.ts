@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { COURT } from "@/lib/court/geometry";
 import {
-  REACH, TOTAL, backToBase, beginPlay, finish, getGame, getInput, report, takeJump, type Lane, type Outcome,
+  REACH, TOTAL, backToBase, finish, getGame, getInput, report, takeJump, type Lane, type Outcome,
 } from "../../game/game-store";
 import { Athlete } from "./athlete";
 import { Ball } from "./ball";
@@ -102,7 +102,7 @@ export class Rally {
 
   constructor() {
     this.spare.visible = false;
-    for (let i = 0; i < 90; i++) this.idle(1 / 60);
+    for (let i = 0; i < 40; i++) this.idle(1 / 30);
   }
 
   /** While the setter has not played the ball, the picture stays on her. */
@@ -122,7 +122,6 @@ export class Rally {
   }
 
   update(real: number) {
-    if (getGame().phase === "loading") beginPlay();
     if (this.playing && getInput().run !== this.run) {
       this.run = getInput().run;
       this.round = 0;

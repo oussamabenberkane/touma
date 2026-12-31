@@ -40,6 +40,16 @@ const PLATFORM: Arm = { hand: [0.42, -0.3, -0.15], elbow: [0, -1, 0.3], fingers:
 
 export const POSES = {
   stand: pose({}),
+  /** At rest and upright, for meeting the visitor. */
+  calm: pose({
+    crouch: 0.004, lean: 0, width: 0.115, stagger: 0.02,
+    arms: { hand: [0.03, -0.515, 0.055], elbow: [-1, 0, 0.45], fingers: [0.12, -1, -0.04], palm: [-0.15, 0, -1], curl: 0.3 },
+  }),
+  /** Both arms up, hands open. */
+  joy: pose({
+    crouch: 0.02, lean: -0.08, width: 0.15,
+    arms: { hand: [0.1, 0.42, 0.2], elbow: [0.1, -0.5, 1], fingers: [0.05, 1, 0.25], palm: [1, 0, -0.2], curl: 0.12 },
+  }),
   /** Blocker's base: hands already high, weight on the toes. */
   ready: pose({
     crouch: 0.11, lean: 0.14, width: 0.2,

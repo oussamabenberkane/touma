@@ -38,6 +38,9 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const spread = (by: number) => (Math.random() * 2 - 1) * by;
 
+/** Where the visitor watches from. */
+const VISITOR = new Vector3(-6.7, 1.85, 0);
+
 const tmp = new Vector3();
 const to = new Vector3();
 
@@ -96,6 +99,7 @@ export class Rally {
   private jumped = false;
   private drifting = false;
   private tangled = false;
+  private rest = 0;
   private waiting = 0;
   private hitch = 0;
   private slowed = 0;
@@ -124,7 +128,7 @@ export class Rally {
   update(real: number) {
     if (this.playing && getInput().run !== this.run) {
       this.run = getInput().run;
-      this.round = 0;
+      this.round = this.rest = 0;
       this.lanes = drawLanes();
       this.spare.visible = false;
       this.begin();
@@ -495,7 +499,7 @@ export class Rally {
     this.ball.velocity.set(0, 0, 0);
     this.impact.age = 9;
     this.lane = 1;
-    this.five.goTo(BLOCK_X, 0, dt);
+    this.five.goTo(-1.7, 0, dt);
     this.mates.forEach((mate, i) => mate.goTo(-0.75, i ? 3 : -3, dt));
     this.diggers.forEach((digger, i) => digger.goTo(-4.1, i ? 3 : -3, dt));
     this.setter.goTo(1.02, -1.05, dt);
@@ -503,38 +507,42 @@ export class Rally {
     this.passer.goTo(5.6, 1, dt);
     for (const one of this.everyone) {
       one.hold.forEach((hold) => (hold.weight = 0));
-      one.aim(this.diggers.includes(one) ? POSES.low : one === this.setter ? POSES.setWait : POSES.ready, 9, dt);
-      one.look.copy(this.ball.at);
+      one.aim(this.diggers.includes(one) ? POSES.low : one === this.setter ? POSES.setWait : one === this.five ? POSES.calm : POSES.ready, 9, dt);
+      if (one === this.five) one.look.copy(VISITOR);
+      else one.look.copy(this.ball.at);
       one.update(dt);
     }
-    this.five.face = this.mates[0].face = this.mates[1].face = 0;
+    // She greets the visitor, then turns to the net as the first ball is played.
+    this.five.face = Math.PI;
+    this.mates[0].face = this.mates[1].face = 0;
     this.setter.face = -Math.PI / 2 - 0.08;
   }
 
-  /** After the last ball her team comes together, whatever the score. */
+  /** After the last ball her team comes together and turns to the visitor, whatever the score. */
   private epilogue(dt: number) {
     this.advance(this.ball, dt);
     if (this.spare.visible) this.advance(this.spare, dt);
     const { five } = this;
     const z = clamp(five.z, -1.4, 1.4);
-    five.goTo(-1.3, z, dt, 2.6);
-    five.face = 0.5;
+    five.goTo(-2.7, z, dt, 2.6);
+    five.face = Math.PI;
     [...this.mates, ...this.diggers].forEach((mate, i) => {
       const wing = i % 2 ? 1 : -1;
       const back = i > 1;
-      mate.goTo(back ? -2.05 : -1.1, z + wing * (back ? 0.62 : 0.88), dt, 4.4);
-      mate.face = back ? wing * 0.5 : wing * 1.2;
-      mate.aim(POSES.cheer, 9, dt);
+      mate.goTo(back ? -2 : -1.6, z + wing * (back ? 0.78 : 1.55), dt, 4.4);
+      mate.face = Math.PI - wing * 0.3;
+      mate.aim(this.rest < 2.8 ? POSES.joy : POSES.calm, this.rest < 2.8 ? 7 + i : 5, dt);
     });
-    five.aim(POSES.cheer, 10, dt);
+    this.rest += dt;
+    five.aim(this.rest < 2.8 ? POSES.joy : POSES.calm, this.rest < 2.8 ? 10 : 5, dt);
     for (const one of [this.setter, ...this.hitters, this.passer]) {
       one.goTo(Math.max(one.x, 2), one.z, dt, 1.5);
       one.aim(POSES.stand, 5, dt);
     }
     for (const one of this.everyone) {
       one.hold.forEach((hold) => (hold.weight *= Math.exp(-12 * dt)));
-      one.look.set(five.x, 1.7, five.z);
-      if (one === five) one.look.set(-1, 1.7, z + 0.9);
+      if (one.x < 0) one.look.copy(VISITOR).setZ(z);
+      else one.look.set(five.x, 1.7, five.z);
       one.update(dt);
     }
   }

@@ -6,10 +6,9 @@ import type { Kit } from "../kit";
 import { athleteGeometry, numberAtlas, numberPatch, type Look } from "./body";
 import { Bin, buildHall } from "./hall";
 import { openRally } from "./rally";
+import { token, toumaFace, toumaHead, toumaLook } from "./touma";
 
-const token = (name: string) => new Color(getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim());
-
-/** Ten different players. Number 5 is a stylised player, not a portrait. */
+/** Ten different players. Number 5 is Touma; the others are nobody in particular. */
 function looks(k: Kit): Look[] {
   const { floor: white, lilacDeep, violet, violetDeep, ink } = k.color;
   const [light, medium, deep, dark, brown] = ["skin-light", "skin-medium", "skin-deep", "hair-dark", "hair-brown"].map(token);
@@ -17,7 +16,7 @@ function looks(k: Kit): Look[] {
   const theirs = { jersey: white, trim: violet, shorts: ink.clone().lerp(violet, 0.18), pads: ink.clone().lerp(violet, 0.18), shoes: white, sole: lilacDeep, tie: violet };
   const free = { ...theirs, jersey: lilacDeep.clone().lerp(violet, 0.35), trim: white };
   return [
-    { ...ours, skin: medium, hair: dark, style: "tail", number: 5, build: 1 },
+    toumaLook(),
     { ...ours, skin: light, hair: brown, style: "bun", number: 9, build: 1.03 },
     { ...ours, skin: deep, hair: dark, style: "tail", number: 12, build: 0.98 },
     { ...ours, skin: medium, hair: brown, style: "tail", number: 2, build: 0.97 },
@@ -91,10 +90,19 @@ export class World {
       dressed(new SkinnedMesh(geometry, cloth)).castShadow = true;
       const ours = i < 5;
       dressed(new SkinnedMesh(bin.keep(numberPatch(look, !ours, !ours)), digits)).renderOrder = 1;
-      if (!lite) {
-        const mirrored = dressed(new SkinnedMesh(geometry, under));
+      const mirror = (mesh: SkinnedMesh) => {
+        const mirrored = dressed(mesh);
         mirrored.bindMode = DetachedBindMode;
         mirrored.scale.y = -1;
+      };
+      if (!lite) mirror(new SkinnedMesh(geometry, under));
+      if (look.style === "touma") {
+        const head = bin.keep(toumaHead(lite));
+        const map = bin.keep(toumaFace(look.skin, look.hair, lite));
+        dressed(new SkinnedMesh(head, bin.keep(new MeshStandardMaterial({ map, roughness: 0.62 })))).castShadow = true;
+        if (!lite) mirror(new SkinnedMesh(head, bin.keep(new MeshBasicMaterial({ map }))));
+        // She turns to the visitor before and after the game, so she has a number in front too.
+        dressed(new SkinnedMesh(bin.keep(numberPatch(look, false, true)), digits)).renderOrder = 1;
       }
       bin.keep(skeleton);
     });

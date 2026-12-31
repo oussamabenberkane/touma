@@ -1,11 +1,13 @@
 import { BufferAttribute, BufferGeometry, CanvasTexture, Color, SRGBColorSpace } from "three";
 import { B, FORE, SHOULDER, UPPER } from "./athlete";
+import { toumaHair } from "./touma";
 
 /** What one player wears. Colours come from the tokens. */
 export interface Look {
   jersey: Color; trim: Color; shorts: Color; pads: Color; shoes: Color; sole: Color;
   skin: Color; hair: Color; tie: Color;
-  style: "tail" | "bun";
+  /** "touma" leaves the head to `toumaHead`, which has its own painted surface. */
+  style: "tail" | "bun" | "touma";
   number: number;
   /** Slightly slimmer or stronger. */
   build: number;
@@ -151,10 +153,10 @@ export function numberAtlas(light: string, dark: string) {
 
 /** Shape of the jersey by height: depth, width, and how far the middle sits forward. */
 const JERSEY: readonly (readonly [y: number, u: number, v: number, x: number, shade: number])[] = [
-  [0.965, 0.112, 0.168, 0, 0.72], [0.968, 0.126, 0.182, 0, 0.92], [1.0, 0.121, 0.175, 0, 0.98], [1.05, 0.11, 0.158, 0, 1],
-  [1.1, 0.102, 0.143, 0.002, 1], [1.16, 0.1, 0.138, 0.004, 1], [1.22, 0.106, 0.143, 0.008, 1], [1.28, 0.117, 0.151, 0.013, 1],
-  [1.33, 0.123, 0.158, 0.015, 1], [1.38, 0.116, 0.166, 0.01, 1], [1.425, 0.103, 0.171, 0.003, 1], [1.465, 0.088, 0.16, -0.004, 1],
-  [1.5, 0.072, 0.122, -0.008, 1], [1.52, 0.063, 0.083, -0.006, 1],
+  [0.965, 0.112, 0.168, 0, 0.72], [0.968, 0.126, 0.182, 0, 0.92], [1.0, 0.121, 0.175, 0, 0.98], [1.05, 0.112, 0.16, 0, 1],
+  [1.1, 0.105, 0.147, 0.002, 1], [1.16, 0.103, 0.143, 0.004, 1], [1.22, 0.108, 0.147, 0.008, 1], [1.28, 0.117, 0.153, 0.013, 1],
+  [1.33, 0.121, 0.159, 0.014, 1], [1.38, 0.114, 0.166, 0.009, 1], [1.425, 0.102, 0.172, 0.003, 1], [1.455, 0.091, 0.17, -0.003, 1],
+  [1.48, 0.08, 0.153, -0.007, 1], [1.502, 0.071, 0.122, -0.009, 1], [1.518, 0.065, 0.093, -0.008, 1], [1.528, 0.06, 0.071, -0.006, 1],
 ];
 function jerseyAt(y: number) {
   const i = Math.max(1, JERSEY.findIndex(([top]) => top >= y));
@@ -204,20 +206,45 @@ export function athleteGeometry(look: Look, lite: boolean) {
   const mid = lite ? 8 : 12;
   const small = lite ? 5 : 7;
   const g = look.build;
-  const { skin, jersey, trim, shorts, pads, shoes, sole, hair } = look;
+  const { skin, jersey, trim, shorts, pads, shoes, sole } = look;
 
   /* Torso */
   b.tube(JERSEY.map(([y, u, v, x, shade]) => ({ at: [x, y, 0], u: u * g, v: v * g, w: torso(y), shade, square: 2.3 })), jersey, UP_X, UP_Z, fine);
-  b.tube([1.508, 1.51, 1.53, 1.532].map((y, i) => ({
-    at: [-0.006, y, 0], u: i % 3 ? 0.066 : 0.05, v: i % 3 ? 0.082 : 0.06, w: [[B.chest, 1]],
-  })), trim, UP_X, UP_Z, mid);
+  b.tube(([[1.518, 0.05, 0.058], [1.52, 0.0645, 0.0755], [1.529, 0.0625, 0.0715], [1.534, 0.0595, 0.0675], [1.534, 0.05, 0.056]] as const).map(([y, u, v]) => ({
+    at: [-0.006, y, 0], u, v, w: [[B.chest, 1]], square: 2.3,
+  })), trim, UP_X, UP_Z, fine);
   b.tube(([
     [0.83, 0.06, 0.1, 0.8], [0.86, 0.1, 0.16, 0.95], [0.91, 0.117, 0.176, 1], [0.97, 0.114, 0.17, 1], [1.02, 0.1, 0.15, 1],
   ] as const).map(([y, u, v, shade]) => ({ at: [-0.006, y, 0], u: u * g, v: v * g, w: torso(y), shade, square: 2.3 })), shorts, UP_X, UP_Z, fine);
 
   /* Neck and head */
-  b.tube(([[1.47, 0.062, 0.07, 0.8], [1.52, 0.05, 0.05, 0.82], [1.57, 0.045, 0.045, 0.82], [1.63, 0.046, 0.046, 0.8]] as const)
-    .map(([y, u, v, shade]) => ({ at: [-0.004 + (y - 1.47) * 0.08, y, 0], u, v, w: share(B.chest, B.head, (y - 1.51) / 0.09), shade })), skin, UP_X, UP_Z, mid);
+  b.tube(([[1.49, 0.062, 0.078, 0.86], [1.52, 0.0555, 0.064, 0.92], [1.54, 0.0505, 0.0545, 0.94], [1.57, 0.047, 0.0485, 0.92], [1.6, 0.0465, 0.0475, 0.86], [1.635, 0.048, 0.049, 0.8]] as const)
+    .map(([y, u, v, shade]) => ({ at: [-0.004 + (y - 1.47) * 0.08, y, 0], u, v, w: share(B.chest, B.head, (y - 1.51) / 0.09), shade })), skin, UP_X, UP_Z, fine);
+  if (look.style === "touma") hairOf(b, look, lite, small);
+  else plainHead(b, look, fine, mid, small);
+
+  for (const s of [-1, 1] as const) {
+    const upper = s < 0 ? B.upperL : B.upperR;
+    const thigh = s < 0 ? B.thighL : B.thighR;
+    arm(b, s, upper, look, mid, small);
+    leg(b, s, thigh, { skin, shorts, pads, trim, shoes, sole }, g, mid);
+  }
+  return b.build();
+}
+
+function hairOf(b: Builder, { hair, tie }: Look, lite: boolean, small: number) {
+  const { position, shade, index, hang } = toumaHair(lite);
+  const first = b.position.length / 3;
+  shade.forEach((dark, i) => {
+    const at: P3 = [position[i * 3], position[i * 3 + 1], position[i * 3 + 2]];
+    b.vertex(at, hair, dark, hang[i] < 0 ? [[B.head, 1]] : share(B.tailA, B.tailB, (hang[i] - 0.03) / 0.07));
+  });
+  for (const i of index) b.index.push(first + i);
+  b.egg([-0.102, 1.741, 0], [0.012, 0.017, 0.021], tie, [[B.head, 1]], small + 5);
+}
+
+function plainHead(b: Builder, look: Look, fine: number, mid: number, small: number) {
+  const { skin, hair } = look;
   const onHead: Weights = [[B.head, 1]];
   b.egg([0.016, 1.7, 0], [0.09, 0.118, 0.073], skin, onHead, fine, ([x, y, z]) => {
     const jaw = y < 0 ? 1 - 0.34 * y * y : 1;
@@ -248,14 +275,6 @@ export function athleteGeometry(look: Look, lite: boolean) {
       at: [-0.108, 1.775 + y, 0], u: r * 0.85, v: r, w: share(B.tailA, B.tailB, (-y - 0.09) / 0.08), shade: 1 + y * 0.35,
     })), hair, UP_X, UP_Z, mid);
   }
-
-  for (const s of [-1, 1] as const) {
-    const upper = s < 0 ? B.upperL : B.upperR;
-    const thigh = s < 0 ? B.thighL : B.thighR;
-    arm(b, s, upper, look, mid, small);
-    leg(b, s, thigh, { skin, shorts, pads, trim, shoes, sole }, g, mid);
-  }
-  return b.build();
 }
 
 function arm(b: Builder, s: 1 | -1, upper: number, look: Look, mid: number, small: number) {
@@ -266,8 +285,14 @@ function arm(b: Builder, s: 1 | -1, upper: number, look: Look, mid: number, smal
     d < UPPER + 0.1 ? share(upper, fore, soften((d - UPPER + 0.045) / 0.09)) : share(fore, hand, soften((d - UPPER - FORE + 0.02) / 0.03));
   const row = (rows: readonly (readonly [d: number, u: number, v: number, shade?: number])[], tint: Color, sides: number) =>
     b.tube(rows.map(([d, u, v, shade]) => ({ at: at(d), u: u * g, v: v * g, w: w(d), shade })), tint, UP_X, UP_Y, sides);
-  row([[-0.055, 0.02, 0.02], [-0.045, 0.045, 0.045], [-0.02, 0.063, 0.062], [0.015, 0.067, 0.066], [0.06, 0.063, 0.062], [0.115, 0.06, 0.058]], jersey, mid);
-  row([[0.112, 0.055, 0.053], [0.113, 0.0615, 0.0595], [0.134, 0.061, 0.059], [0.135, 0.05, 0.048, 0.7]], trim, mid);
+  // The shoulder is a slope that runs on from the jersey, not a ball on top of it.
+  const sleeve = (rows: readonly (readonly [d: number, u: number, v: number, inwards: number, shade?: number])[], tint: Color) =>
+    b.tube(rows.map(([d, u, v, inwards, shade]) => ({ at: at(d, -0.003, -inwards), u: u * g, v: v * g, w: d < 0.055 ? share(B.chest, upper, soften((d + 0.03) / 0.085)) : w(d), shade })), tint, UP_X, UP_Y, mid + 4);
+  sleeve([
+    [-0.026, 0.014, 0.014, 0.022], [-0.021, 0.032, 0.03, 0.02], [-0.008, 0.047, 0.043, 0.016], [0.012, 0.0555, 0.05, 0.012], [0.04, 0.058, 0.0535, 0.008],
+    [0.08, 0.058, 0.0545, 0.004], [0.128, 0.0585, 0.056, 0.001],
+  ], jersey);
+  sleeve([[0.126, 0.053, 0.051, 0.001], [0.127, 0.0595, 0.057, 0.001], [0.142, 0.0595, 0.057, 0], [0.143, 0.049, 0.047, 0, 0.7]], trim);
   row([
     [0.09, 0.043, 0.043, 0.8], [0.14, 0.046, 0.045, 0.9], [0.18, 0.045, 0.044], [0.23, 0.04, 0.039], [0.262, 0.037, 0.036], [0.285, 0.0365, 0.035],
     [0.308, 0.037, 0.0355], [0.34, 0.039, 0.037], [0.39, 0.0365, 0.034], [0.45, 0.031, 0.028], [0.5, 0.0265, 0.0225], [0.525, 0.025, 0.02], [0.545, 0.0255, 0.0185],

@@ -174,6 +174,7 @@ function build() {
   const solid = (c: Color, roughness = 0.6) => new MeshStandardMaterial({ color: c, roughness });
   return {
     color,
+    five: { skin: token("skin-touma"), hair: token("hair-touma"), jersey: color.violet, shorts: color.violetDeep, pads: color.floor, shoes: color.violet },
     ball: ballGeometry(24),
     seam: seamGeometry(0.036),
     thinSeam: seamGeometry(0.018),
@@ -397,6 +398,7 @@ export function Team({ figures, five }: { figures: Figure[]; five?: Figure }) {
   const k = kit();
   useScene(() => {
     if (!bones.current || !joints.current) return;
+    if (five && !painted.done) five.dress = k.five;
     drawFigures(figures, bones.current, joints.current, !painted.done);
     markPainted(painted);
     if (five && number.current) backOf(five, number.current.position, number.current.quaternion);

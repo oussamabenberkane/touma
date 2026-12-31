@@ -2,7 +2,8 @@ import { Color, Matrix4, Quaternion, Vector3, type InstancedMesh } from "three";
 
 /**
  * Players as jointed porcelain figures, about 1.8 m tall. They stand for
- * positions on court, not for anyone's real height or looks.
+ * positions on court, not for anyone's real height or looks. Number 5 wears a `Dress`:
+ * Touma's colours, on the same simple figure.
  *
  * A pose is 12 numbers, angles in radians from "hanging down", forward positive:
  * lift, lean, left arm (pitch, spread, elbow), right arm, left leg (hip, knee), right leg.
@@ -28,7 +29,21 @@ export interface Figure {
   limb: Color;
   /** Side to side sway of the ponytail. */
   sway: number;
+  /** Colours part by part, instead of `body` and `limb`. */
+  dress?: Dress;
 }
+
+/** What one part of a figure is made of. */
+type Part = "skin" | "hair" | "jersey" | "shorts" | "pads" | "shoes";
+export type Dress = Record<Part, Color>;
+const BONE_PARTS: Part[] = [
+  "jersey", "jersey", "shorts", "skin", "skin", "skin", "skin", "skin", "skin",
+  "skin", "skin", "shoes", "skin", "skin", "shoes", "hair",
+];
+const JOINT_PARTS: Part[] = [
+  "shorts", "jersey", "skin", "hair", "jersey", "skin", "skin", "jersey", "skin", "skin",
+  "shorts", "pads", "pads", "shoes", "shorts", "pads", "pads", "shoes", "hair", "hair", "skin",
+];
 
 export const newFigure = (at: readonly number[], body: Color, limb: Color, pose: Pose = POSES.ready, yaw = 0): Figure => ({
   x: at[0], y: 0, z: at[2], yaw, pose: [...pose], body, limb, sway: 0,
@@ -131,12 +146,12 @@ export function drawFigures(figures: Figure[], bones: InstancedMesh, joints: Ins
       turn.setFromUnitVectors(UP, dir.divideScalar(length || 1));
       mid.addVectors(J[a], J[b]).multiplyScalar(0.5);
       bones.setMatrixAt(f * BONES + i, matrix.compose(mid, turn, scale.set(r, length, r)));
-      if (colors) bones.setColorAt(f * BONES + i, body ? figure.body : figure.limb);
+      if (colors) bones.setColorAt(f * BONES + i, figure.dress?.[BONE_PARTS[i]] ?? (body ? figure.body : figure.limb));
     });
     turn.identity();
     JOINT.forEach(([joint, r, body], i) => {
       joints.setMatrixAt(f * JOINTS + i, matrix.compose(J[joint], turn, scale.set(r, joint === N.head ? r * 1.16 : r, r)));
-      if (colors) joints.setColorAt(f * JOINTS + i, body ? figure.body : figure.limb);
+      if (colors) joints.setColorAt(f * JOINTS + i, figure.dress?.[JOINT_PARTS[i]] ?? (body ? figure.body : figure.limb));
     });
   });
   for (const mesh of [bones, joints]) {

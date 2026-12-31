@@ -38,22 +38,34 @@ const shared = {
     regions: null,
   },
   // Most recent first.
-  career: [club("2026–2027", "NCB"), club("2019–2026", "OCA"), club("2017–2019", "USPA")],
+  clubs: [club("2026–2027", "NCB"), club("2019–2026", "OCA"), club("2017–2019", "USPA")],
   awards: [],
   references: [],
 } as const;
 
 /** Facts whose wording changes with the language. */
-const localized: Record<Locale, { nationality: string; languages: string[]; contractStatus: string }> = {
+const localized: Record<
+  Locale,
+  { nationality: string; languages: string[]; contractStatus: string; nationalTeam: CareerEntry }
+> = {
   fr: {
     nationality: "Algérienne",
     languages: ["Français", "Anglais", "Kabyle", "Italien"],
     contractStatus: "Au NCB, saison 2026–2027",
+    // The years still need Touma's confirmation. Her age category is unknown: say so.
+    nationalTeam: {
+      ...club("2025–2026", "Équipe nationale d’Algérie"),
+      level: "Catégorie et compétition à venir",
+    },
   },
   en: {
     nationality: "Algerian",
     languages: ["French", "English", "Kabyle", "Italian"],
     contractStatus: "At NCB, 2026–2027 season",
+    nationalTeam: {
+      ...club("2025–2026", "Algerian national team"),
+      level: "Category and competition to come",
+    },
   },
 };
 
@@ -67,7 +79,7 @@ const copy: Record<Locale, EditableCopy> = {
     heroIntro:
       "J’ai une seconde pour lire le jeu et trouver la solution. C’est là que je suis à ma place. Disponible immédiatement pour un club à l’étranger.",
     profileIntro:
-      "Centrale de 1,83 m, née en 2008, en club depuis 2017. Et quatre langues pour m’intégrer vite dans une nouvelle équipe.",
+      "Centrale de 1,83 m, née en 2008, en club depuis 2017 et passée par l’équipe nationale d’Algérie. Et quatre langues pour m’intégrer vite dans une nouvelle équipe.",
     playTitle: "Une seconde pour trouver la solution",
     playIntro:
       "Ce que j’aime dans le volley, c’est le jeu collectif, l’esprit d’équipe et cette seconde de réflexion où il faut trouver une solution.",
@@ -92,7 +104,7 @@ const copy: Record<Locale, EditableCopy> = {
     contactIntro:
       "Vous cherchez une centrale ? Parlez-moi de votre club, de votre équipe et de votre projet.",
     cvSummary:
-      "Centrale de 1,83 m, je joue en club depuis 2017 et je parle quatre langues. Mes forces : le jeu collectif, l’esprit d’équipe et la réflexion pour trouver la solution en une seconde. Disponible immédiatement pour un club à l’étranger.",
+      "Centrale de 1,83 m, je joue en club depuis 2017, je suis passée par l’équipe nationale d’Algérie et je parle quatre langues. Mes forces : le jeu collectif, l’esprit d’équipe et la réflexion pour trouver la solution en une seconde. Disponible immédiatement pour un club à l’étranger.",
     seoDescription:
       "Touma, centrale de 1,83 m, Algérienne, née en 2008. Disponible immédiatement pour un club de volley à l’étranger. Profil, parcours, CV et contact.",
   },
@@ -100,7 +112,7 @@ const copy: Record<Locale, EditableCopy> = {
     heroIntro:
       "I have one second to read the play and find the solution. That is where I belong. Available immediately for a club abroad.",
     profileIntro:
-      "A 1.83 m middle blocker, born in 2008, in club volleyball since 2017. And four languages to settle quickly into a new team.",
+      "A 1.83 m middle blocker, born in 2008, in club volleyball since 2017, with time in the Algerian national team. And four languages to settle quickly into a new team.",
     playTitle: "One second to find the solution",
     playIntro:
       "What I love about volleyball is team play, team spirit and that split second of thinking when you have to find a solution.",
@@ -125,20 +137,22 @@ const copy: Record<Locale, EditableCopy> = {
     contactIntro:
       "Are you looking for a middle blocker? Tell me about your club, your team and your project.",
     cvSummary:
-      "A 1.83 m middle blocker, I have played in clubs since 2017 and I speak four languages. My strengths: team play, team spirit and the split-second thinking that finds the solution. Available immediately for a club abroad.",
+      "A 1.83 m middle blocker, I have played in clubs since 2017 and in the Algerian national team, and I speak four languages. My strengths: team play, team spirit and the split-second thinking that finds the solution. Available immediately for a club abroad.",
     seoDescription:
       "Touma, 1.83 m middle blocker, Algerian, born in 2008. Available immediately for a volleyball club abroad. Profile, career, CV and contact.",
   },
 };
 
 export function getSeedContent(locale: Locale): SiteContent {
-  const { nationality, languages, contractStatus } = localized[locale];
+  const { nationality, languages, contractStatus, nationalTeam } = localized[locale];
+  const { clubs, ...facts } = shared;
+  const [current, ...earlier] = clubs;
   return {
-    ...shared,
+    ...facts,
     player: { ...shared.player, nationality, languages },
     availability: { ...shared.availability, contractStatus },
     media: { ...shared.media, gallery: [...shared.media.gallery] },
-    career: [...shared.career],
+    career: [current, nationalTeam, ...earlier],
     awards: [...shared.awards],
     references: [...shared.references],
     copy: copy[locale],

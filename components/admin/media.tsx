@@ -301,7 +301,7 @@ function Preview({ item }: { item: StoredMedia }) {
       {item.kind === "photo" ? (
         <Image src={item.url} alt={item.alt.fr} fill sizes="(min-width: 40rem) 24rem, 100vw" />
       ) : item.source === "embed" ? (
-        <iframe src={item.url} title={item.alt.fr} loading="lazy" allowFullScreen />
+        <iframe src={item.url} title={item.alt.fr} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
       ) : (
         <video src={item.url} controls playsInline preload="metadata" aria-label={item.alt.fr} />
       )}

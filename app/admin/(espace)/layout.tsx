@@ -3,6 +3,9 @@ import styles from "@/components/admin/admin.module.css";
 import { SideBar, TopBar } from "@/components/admin/nav";
 import { getUnreadCount } from "@/lib/admin/data";
 
+/** Private pages always wait for the session, so there is nothing to show in advance. */
+export const instant = false;
+
 /** Only the frame. Every page inside checks the session through `lib/admin/data.ts`. */
 export default function SpaceLayout({ children }: LayoutProps<"/admin">) {
   return (

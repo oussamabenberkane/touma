@@ -12,7 +12,9 @@ const openAdminPages = new Set(["/admin/connexion", "/admin/bienvenue"]);
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname.startsWith("/admin")) {
-    if (openAdminPages.has(pathname) || getSessionCookie(request)) return NextResponse.next();
+    // A save after the session has ended goes on to the action, which refuses it and says why.
+    const isPageView = request.method === "GET" || request.method === "HEAD";
+    if (!isPageView || openAdminPages.has(pathname) || getSessionCookie(request)) return NextResponse.next();
     return NextResponse.redirect(new URL("/admin/connexion", request.url));
   }
   const locale = negotiateLocale(request.headers.get("accept-language"));

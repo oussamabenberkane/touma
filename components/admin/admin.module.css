@@ -367,13 +367,13 @@ textarea.input {
 }
 
 .danger:hover,
-.dangerFill {
+.dialog .dangerFill {
   background: var(--alert);
   border-color: var(--alert);
   color: var(--floor);
 }
 
-.dangerFill:hover {
+.dialog .dangerFill:hover {
   background: var(--ink);
   border-color: var(--ink);
 }

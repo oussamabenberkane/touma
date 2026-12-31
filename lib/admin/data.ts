@@ -13,8 +13,10 @@ export async function getSection<K extends SectionKey>(key: K) {
 
 export async function getOverview() {
   const admin = await requireAdmin();
-  const [sections, media, unread] = await Promise.all([readSections(), readMedia(), countUnread()]);
-  return { admin, sections, media, unread };
+  const [sections, media, unread, suspects] = await Promise.all([
+    readSections(), readMedia(), countUnread(), countUnread(true),
+  ]);
+  return { admin, sections, media, unread, suspects };
 }
 
 export async function getMedia() {
@@ -51,9 +53,9 @@ export async function getMessages(): Promise<{ messages: ClubMessage[]; more: bo
   };
 }
 
-async function countUnread(): Promise<number> {
+async function countUnread(suspect = false): Promise<number> {
   const [row] = await query<{ count: number }>(
-    "select count(*)::int as count from messages where status = 'new' and not suspect",
+    "select count(*)::int as count from messages where status = 'new' and suspect = $1", [suspect],
   );
   return row.count;
 }

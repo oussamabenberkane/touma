@@ -49,7 +49,7 @@ function Message({ message }: { message: ClubMessage }) {
       className={styles.message}
       data-new={isNew}
       onToggle={(event) => {
-        if (event.currentTarget.open && isNew && !message.suspect) run(() => setMessageStatus(message.id, "read"));
+        if (event.currentTarget.open && isNew) run(() => setMessageStatus(message.id, "read"));
       }}
     >
       <summary>

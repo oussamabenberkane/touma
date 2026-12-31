@@ -7,7 +7,7 @@ import { getOverview } from "@/lib/admin/data";
 import { partStates } from "@/lib/admin/missing";
 
 export default async function AdminHome() {
-  const { admin, sections, media, unread } = await getOverview();
+  const { admin, sections, media, unread, suspects } = await getOverview();
   const states = partStates(sections, media);
   const someMissing = Object.values(states).some((state) => state.missing);
   return (
@@ -17,7 +17,7 @@ export default async function AdminHome() {
       <ul className={styles.parts}>
         {parts.map(({ href, name }) => {
           const state = href === "/admin/messages"
-            ? { missing: false, text: unread === 0 ? "Aucun nouveau message" : unread === 1 ? "1 nouveau message" : `${unread} nouveaux messages` }
+            ? { missing: false, text: messagesText(unread, suspects) }
             : states[href];
           const highlight = href === "/admin/messages" && unread > 0;
           return (
@@ -37,4 +37,9 @@ export default async function AdminHome() {
       <div className={styles.homeEnd}><SignOut /></div>
     </>
   );
+}
+
+function messagesText(unread: number, suspects: number): string {
+  const news = unread === 0 ? "Aucun nouveau message" : unread === 1 ? "1 nouveau message" : `${unread} nouveaux messages`;
+  return suspects === 0 ? news : `${news}, ${suspects} ${suspects === 1 ? "suspect" : "suspects"} à vérifier`;
 }

@@ -89,7 +89,7 @@
   .score,
   .actions {
     width: 100%;
-    max-width: calc((var(--screen) - 12rem) * 1.3333);
+    max-width: calc((var(--screen) - 15rem) * 1.3333);
     margin-inline: auto;
   }
 }

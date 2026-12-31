@@ -18,6 +18,7 @@ export const en: Dictionary = {
   pending: "to come",
   position: { middleBlocker: "Middle blocker" },
   hand: { right: "Right", left: "Left", both: "Both" },
+  portrait: { show: "See my 3D avatar", back: "See my photo", soon: "3D avatar coming", alt: "Touma sitting on the grass, smiling, wearing glasses" },
   hero: { cta: "Contact me", secondary: "See my CV", factsLabel: "Key facts" },
   facts: {
     number: "Number",

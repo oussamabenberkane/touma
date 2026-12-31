@@ -1,5 +1,5 @@
 .form {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding: clamp(1.25rem, 2vw, 1.5rem);
   background: var(--floor);
   color: var(--ink);
 }

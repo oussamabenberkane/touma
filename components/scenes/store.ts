@@ -86,6 +86,12 @@ export function register(slot: Slot) {
   };
 }
 
+/** Keeps drawing one scene for a while, after the page asked it to change. */
+export function wakeSlot(el: HTMLElement, ms: number) {
+  for (const slot of slots) if (slot.el === el) slot.wake = performance.now() + ms;
+  kick();
+}
+
 export const isPaused = () => paused;
 export const togglePaused = () => {
   paused = !paused;

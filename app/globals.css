@@ -33,15 +33,14 @@ h1, h2, h3, p, dl, dd, figure, blockquote {
 
 h1, h2, h3 {
   font-family: var(--display);
-  font-weight: 500;
-  font-optical-sizing: auto;
-  text-wrap: balance;
+  font-weight: 600;
+    text-wrap: balance;
 }
 
 h1, h2 {
   color: var(--violet);
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 h3 {

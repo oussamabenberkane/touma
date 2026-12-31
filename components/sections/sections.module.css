@@ -213,11 +213,16 @@
   color: var(--ink-soft);
 }
 
-/* Profile: facts, season numbers and the net side by side */
+/* Profile: her photo, then facts beside season numbers and the net */
+.profileLayout {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+}
+
 .profileGrid {
   display: grid;
-  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
-  margin-top: 1.5rem;
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: 1.25rem;
 }
 
 .profileGrid .rows,
@@ -230,41 +235,54 @@
 }
 
 .profileGrid .note + .rows {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .profileScene {
-  --tall: min(36svh, 20rem);
+  --tall: min(30svh, 16rem);
   --ratio: 0.75;
+}
+
+.netNote {
+  margin-top: 0.35rem;
+  text-align: center;
 }
 
 @media (min-width: 48rem) {
   .profileGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
   }
 
-  .profileGrid > :last-child {
-    grid-column: 1 / -1;
+  /* Between the two sizes the net sits under the season numbers. */
+  .profileNet {
+    grid-column: 2;
   }
 }
 
 @media (min-width: 60rem) {
-  .profileGrid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
-    align-items: start;
-  }
-
-  .profileGrid > :last-child {
-    grid-column: auto;
+  .profileLayout {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
   }
 
   .profileScene {
-    --tall: calc(var(--screen) - 17rem);
+    --tall: clamp(9rem, var(--screen) - 30rem, 18rem);
   }
 }
 
-.profileLead {
-  max-width: 70ch;
+@media (min-width: 75rem) {
+  .profileGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr);
+  }
+
+  .profileScene {
+    --tall: 18rem;
+  }
+
+  .profileNet {
+    grid-column: auto;
+  }
 }
 
 /* How I play */
@@ -287,7 +305,7 @@
 
 @media (min-width: 60rem) {
   .playScene {
-    --tall: calc(var(--screen) - 17rem);
+    --tall: calc(var(--screen) - 18.5rem);
   }
 }
 
@@ -407,7 +425,7 @@
 
 /* Gallery: one large view, two smaller ones beside it, or under it on a phone */
 .galleryBody {
-  max-width: max(20rem, (var(--screen) - 12rem) * 2);
+  max-width: max(20rem, (var(--screen) - 13rem) * 2);
   margin-inline: auto;
 }
 

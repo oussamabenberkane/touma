@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SceneSlot } from "@/components/scenes/scene-slot";
 import { FactList } from "@/components/ui/pending";
@@ -8,7 +7,7 @@ import styles from "./sections.module.css";
 import type { SectionProps } from "./types";
 
 export function Opening({ content, t, locale }: SectionProps) {
-  const { player, copy, media } = content;
+  const { player, copy } = content;
   return (
     <section className={styles.opening} aria-labelledby="opening-title">
       <div className={`${styles.inner} ${styles.openingGrid}`}>
@@ -23,15 +22,7 @@ export function Opening({ content, t, locale }: SectionProps) {
             <Link href={`/${locale}/cv`} className={`${ui.button} ${ui.quiet}`}>{t.hero.secondary}</Link>
           </div>
         </div>
-        <SceneSlot
-          id="opening"
-          className={styles.openingScene}
-          media={
-            media.hero ? (
-              <Image src={media.hero.src} alt={media.hero.alt} fill preload sizes="(min-width: 60rem) 60vw, 100vw" />
-            ) : null
-          }
-        />
+        <SceneSlot id="opening" className={styles.openingScene} />
       </div>
       <div className={styles.inner}>
         <div className={styles.facts}>

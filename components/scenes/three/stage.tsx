@@ -40,9 +40,14 @@ const GameScene = lazy(() =>
     },
   ));
 
+/** Asked for when the visitor first presses her photo. */
+const PortraitScene = lazy(() =>
+  import("./scenes/portrait").then((module) => ({ default: module.PortraitScene })));
+
 const scenes: Record<SceneId, ComponentType> = {
   opening: OpeningScene, stats: StatsScene, play: PlayScene, video: VideoScene, availability: AvailabilityScene,
   career: CareerScene, gallery: GalleryScene, contact: ContactScene, game: GameScene,
+  portrait: PortraitScene,
 };
 
 /** Room for the travelling ball, in CSS pixels. It is scaled down from here. */

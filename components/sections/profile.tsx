@@ -1,6 +1,8 @@
+import { PhotoHero } from "@/components/portrait/photo-hero";
 import { SceneSlot } from "@/components/scenes/scene-slot";
 import { FactList } from "@/components/ui/pending";
 import { profileFacts, seasonLabel, statFacts } from "@/lib/content/facts";
+import portrait from "@/assets/photos/touma-portrait.jpg";
 import styles from "./sections.module.css";
 import type { SectionProps } from "./types";
 
@@ -10,7 +12,15 @@ export function Profile({ content, t, locale }: SectionProps) {
   const season = seasonLabel(content.stats, t);
   return (
     <section id="profile" className={styles.section} aria-labelledby="profile-title">
-      <div className={styles.inner}>
+      <div className={`${styles.inner} ${styles.profileLayout}`}>
+        <div className={styles.profilePhoto}>
+          <PhotoHero
+            photo={content.media.hero?.src ?? portrait}
+            alt={content.media.hero?.alt ?? t.portrait.alt}
+            labels={t.portrait}
+          />
+        </div>
+        <div>
         <h2 id="profile-title" className={styles.title}>{t.sections.profile}</h2>
         <p className={`${styles.lead} ${styles.profileLead}`}>{content.copy.profileIntro}</p>
         <div className={styles.profileGrid}>
@@ -22,10 +32,11 @@ export function Profile({ content, t, locale }: SectionProps) {
             )}
             <FactList facts={stats} pending={t.pending} className={styles.rows} />
           </div>
-          <div>
+          <div className={styles.profileNet}>
             <SceneSlot id="stats" className={`${styles.fit} ${styles.profileScene}`} />
-            <p className={styles.note}>{t.stats.net}</p>
+            <p className={`${styles.note} ${styles.netNote}`}>{t.stats.net}</p>
           </div>
+        </div>
         </div>
       </div>
     </section>

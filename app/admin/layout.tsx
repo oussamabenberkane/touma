@@ -4,10 +4,9 @@ import styles from "@/components/admin/admin.module.css";
 import "../globals.css";
 
 const display = localFont({
-  src: "../../assets/fonts/bodoni-moda-latin-opsz-normal.woff2",
-  weight: "400 900",
+  src: "../../assets/fonts/outfit-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-display",
-  adjustFontFallback: "Times New Roman",
 });
 const text = localFont({
   src: "../../assets/fonts/figtree-latin-wght-normal.woff2",

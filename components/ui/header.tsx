@@ -30,7 +30,7 @@ export function Header({
         <Link href={home} className={styles.brand} aria-label={format(t.nav.home, { name })}>
           {name}
         </Link>
-        <nav aria-label={t.nav.label}>
+        <nav aria-label={t.nav.label} className={styles.sections}>
           <ul className={styles.links}>
             {links.map(([href, label]) => (
               <li key={href}>

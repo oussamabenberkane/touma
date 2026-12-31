@@ -134,3 +134,49 @@
   margin-top: 0.4rem;
   color: var(--ink-soft);
 }
+
+/* Phones: rules, picture and score on one screen. The buttons take their room once the game starts. */
+@media (max-width: 47.99rem) {
+  .layout {
+    gap: 0.9rem;
+  }
+
+  .intro {
+    margin-top: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .subtitle {
+    margin-top: 0.6rem;
+  }
+
+  .how {
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .controls {
+    margin-top: 0.3rem;
+  }
+
+  .stage > [data-scene="game"] {
+    aspect-ratio: 7 / 6 !important;
+  }
+
+  /* Below the number on her shirt. */
+  .start {
+    bottom: 4%;
+  }
+
+  .score {
+    min-height: 3.4rem;
+  }
+
+  .verdict {
+    font-size: 1.25rem;
+  }
+
+  .actions:empty {
+    display: none;
+  }
+}

@@ -28,9 +28,9 @@
 }
 
 /* Name and club share a line when there is room. */
-@media (min-width: 40rem) {
+@media (min-width: 22rem) {
   .fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: start;
   }
 
@@ -136,4 +136,42 @@
   font-size: var(--size-small);
   line-height: 1.5;
   color: var(--ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .form {
+    padding: 1rem;
+  }
+
+  .fields {
+    gap: 0.6rem 0.75rem;
+  }
+
+  /* The e-mail address needs the whole line. */
+  .fields > :nth-last-child(4) {
+    grid-column: 1 / -1;
+  }
+
+  .field {
+    gap: 0.2rem;
+  }
+
+  .field label {
+    font-size: var(--size-small);
+    line-height: 1.4;
+  }
+
+  .optional {
+    font-size: 0.8125rem;
+  }
+
+  .privacy {
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 40rem) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

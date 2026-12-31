@@ -9,7 +9,7 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
-  --tall: min(64svh, 34rem);
+  --tall: min(38svh, 34rem);
 }
 
 /* A round top, like the path of the ball. */
@@ -50,19 +50,6 @@
   opacity: 1;
 }
 
-.soon {
-  position: absolute;
-  left: 50%;
-  bottom: 0.75rem;
-  padding: 0.25rem 0.9rem;
-  border: 2px dashed var(--violet);
-  background: var(--floor);
-  color: var(--violet);
-  font-weight: 600;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
-
 .label {
   display: inline-flex;
   align-items: center;
@@ -77,6 +64,12 @@
 
 .hero:hover .label {
   background: var(--accent-soft);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    --tall: min(64svh, 34rem);
+  }
 }
 
 @media (min-width: 60rem) {

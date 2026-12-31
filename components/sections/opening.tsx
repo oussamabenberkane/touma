@@ -12,7 +12,7 @@ export function Opening({ content, t, locale }: SectionProps) {
     <section className={styles.opening} aria-labelledby="opening-title">
       <div className={`${styles.inner} ${styles.openingGrid}`}>
         <div>
-          <h1 id="opening-title">
+          <h1 id="opening-title" className={styles.openingTitle}>
             <span className={styles.name}>{player.name}</span>{" "}
             <span className={styles.role}>{t.position[player.position]}</span>
           </h1>

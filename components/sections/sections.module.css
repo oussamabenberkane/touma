@@ -94,7 +94,6 @@
 
 .openingScene {
   width: min(112%, max(17rem, (var(--screen) - 26rem) * 1.163));
-  margin-inline: auto;
   justify-self: center;
 }
 
@@ -555,4 +554,145 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* Phones: the same content, set closer, so most sections fit on one screen. Keep this block last. */
+@media (max-width: 47.99rem) {
+  .lead {
+    margin-top: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .openingGrid {
+    gap: 0;
+    padding-top: 1rem;
+  }
+
+  /* Her position beside her name, or under it when the phone is too narrow. */
+  .openingTitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .name {
+    font-size: 4rem;
+  }
+
+  .role {
+    margin-top: 0.4rem;
+  }
+
+  .openingIntro {
+    margin-top: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .actions {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.1rem;
+  }
+
+  /* The top of this picture is empty sky, so it slides under the buttons. */
+  .openingScene {
+    margin-top: -2.5rem;
+  }
+
+  .factsList {
+    gap: 0.5rem 1rem;
+    padding-block: 0.75rem 0.9rem;
+  }
+
+  .factsList dt {
+    line-height: 1.4;
+  }
+
+  .profileGrid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.1rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .profileGrid > :first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .profileGrid > :first-child > div {
+    display: block;
+    padding-block: 0.35rem;
+    line-height: 1.4;
+  }
+
+  .profileGrid > :first-child dd {
+    text-align: left;
+  }
+
+  .profileGrid .rows dt {
+    font-size: var(--size-small);
+  }
+
+  .profileGrid > :nth-child(2) .rows > div {
+    gap: 0.5rem;
+    padding-block: 0.35rem;
+    line-height: 1.35;
+  }
+
+  .profileNet {
+    align-self: center;
+  }
+
+  .playHead {
+    gap: 0.75rem;
+  }
+
+  .playScene {
+    --tall: 24svh;
+  }
+
+  .values {
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
+
+  .values h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .values h3::before {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-bottom: 0;
+  }
+
+  .values p {
+    margin-top: 0.1rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .split {
+    gap: 1.25rem;
+  }
+
+  .availabilityScene {
+    --tall: 26svh;
+  }
+
+  .contactScene {
+    --tall: 15svh;
+    margin-top: 0.5rem;
+  }
+
+  .contactGrid {
+    gap: 0.75rem;
+  }
 }

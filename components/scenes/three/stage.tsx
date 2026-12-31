@@ -53,6 +53,8 @@ interface Live {
   root: ReconcilerRoot<HTMLCanvasElement>;
   gl: WebGLRenderer;
   overlay: HTMLCanvasElement;
+  /** Holds the overlay and cuts it off at the page's sides, so it can never widen the page. */
+  layer: HTMLElement;
   raf: number;
   last: number;
   scrollY: number;
@@ -265,7 +267,7 @@ function teardown() {
   live = null;
   cancelAnimationFrame(old.raf);
   old.stop();
-  old.overlay.remove();
+  old.layer.remove();
   old.root.unmount();
   disposeKit();
   setKick(() => {});
@@ -288,11 +290,14 @@ async function start() {
   });
 
   const overlay = document.createElement("canvas");
-  overlay.setAttribute("aria-hidden", "true");
-  overlay.dataset.print = "hide";
   overlay.style.cssText =
     `position:absolute;left:0;top:0;width:${TRAVEL_BOX}px;height:${TRAVEL_BOX}px;z-index:5;pointer-events:none;visibility:hidden`;
-  document.body.append(overlay);
+  const layer = document.createElement("div");
+  layer.setAttribute("aria-hidden", "true");
+  layer.dataset.print = "hide";
+  layer.style.cssText = "position:absolute;left:0;top:0;width:100%;height:0;overflow-x:clip;overflow-y:visible;pointer-events:none";
+  layer.append(overlay);
+  document.body.append(layer);
 
   const events = new AbortController();
   const { signal } = events;
@@ -315,7 +320,7 @@ async function start() {
   });
 
   live = {
-    root, gl, overlay, raf: 0, last: performance.now(), scrollY: -1, trip: null, quality: 1, slow: 0,
+    root, gl, overlay, layer, raf: 0, last: performance.now(), scrollY: -1, trip: null, quality: 1, slow: 0,
     stop: () => {
       events.abort();
       unsubscribe();

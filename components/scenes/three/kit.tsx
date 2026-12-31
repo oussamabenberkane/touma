@@ -29,12 +29,12 @@ export function useCamera(): PerspectiveCamera {
   return camera;
 }
 
-/** Runs before each drawn frame of this scene only. */
-export function useScene(update: (slot: Slot, dt: number) => void) {
+/** Runs before each drawn frame of this scene only. Lower `order` runs first; painting is 1. */
+export function useScene(update: (slot: Slot, dt: number) => void, order = 0) {
   const slot = useSlot();
   useFrame(() => {
     if (slot.drawing) update(slot, slot.dt);
-  });
+  }, order);
 }
 
 /* ---------- Numbers ---------- */
@@ -247,7 +247,9 @@ export function SceneBall({ radius, follow }: { radius: number; follow: (at: Vec
     ball.visible = !travels || (slot.leave <= 0 && slot.arrive >= 1);
     camera.updateMatrixWorld();
     report(slot, camera, ball.position, radius);
-  });
+    // After the scene has aimed its camera. A child would otherwise go first, and a scene that
+    // draws a single frame would leave the page a ball measured from the wrong place.
+  }, 0.5);
   return (
     <group ref={group} scale={radius}>
       <BallModel />

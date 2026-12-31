@@ -182,7 +182,7 @@
 
 .rows > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(min-content, 1fr) minmax(0, auto);
   align-items: baseline;
   gap: 1.5rem;
   padding-block: 0.45rem;
@@ -255,6 +255,10 @@
   }
 
   /* Between the two sizes the net sits under the season numbers. */
+  .profileGrid > :first-child {
+    grid-row: span 2;
+  }
+
   .profileNet {
     grid-column: 2;
   }
@@ -267,7 +271,11 @@
   }
 
   .profileScene {
-    --tall: clamp(9rem, var(--screen) - 30rem, 18rem);
+    --tall: 7.5rem;
+  }
+
+  .profileLead {
+    font-size: var(--size-body);
   }
 }
 
@@ -278,6 +286,14 @@
 
   .profileScene {
     --tall: 18rem;
+  }
+
+  .profileLead {
+    font-size: var(--size-lead);
+  }
+
+  .profileGrid > :first-child {
+    grid-row: auto;
   }
 
   .profileNet {

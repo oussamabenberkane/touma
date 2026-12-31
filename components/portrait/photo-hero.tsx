@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
+import still from "@/assets/photos/touma-avatar.webp";
 import { SceneMount } from "@/components/scenes/scene-mount";
 import { canRender, wakeSlot } from "@/components/scenes/store";
 import styles from "./photo-hero.module.css";
@@ -43,10 +44,11 @@ export function PhotoHero({
           sizes="(min-width: 60rem) 30vw, (min-width: 48rem) 50vw, 90vw"
           className={styles.photo}
         />
+        {avatar && !moving ? <Image src={still} alt="" fill sizes="(min-width: 60rem) 30vw, 90vw" className={styles.still} /> : null}
         <span ref={stage} className={styles.stage} data-scene="portrait" data-to={avatar ? "avatar" : "photo"}>
           {moving ? <SceneMount id="portrait" variant={0} /> : null}
         </span>
-        {/* Placeholder until the avatar is ready. Not to be published. */}
+        {/* Until the user approves the face. Not to be published. */}
         {avatar ? <span className={styles.soon}>{labels.soon}</span> : null}
       </span>
       <span className={styles.label}>{avatar ? labels.back : labels.show}</span>

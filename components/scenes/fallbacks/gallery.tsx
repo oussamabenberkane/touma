@@ -33,7 +33,7 @@ export function GalleryFallback({ variant = 0 }: { variant?: number }) {
       ) : (
         <>
           <rect width="800" height="600" fill="var(--violet)" />
-          <Ball cx={470} cy={390} r={330} yaw={0.75} pitch={0.5} />
+          <Ball cx={400} cy={300} r={275} yaw={0.75} pitch={0.5} />
         </>
       )}
     </svg>

@@ -33,6 +33,10 @@
   opacity: 0;
 }
 
+.still {
+  object-fit: cover;
+}
+
 .stage {
   position: absolute;
   inset: 0;

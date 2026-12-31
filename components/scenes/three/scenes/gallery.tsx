@@ -41,12 +41,12 @@ function LinesView() {
       <Slab x={5.4} z={-0.6} w={12.3} d={0.3} y={0.01} material="violet" />
       <Slab x={-0.6} z={5.4} w={0.3} d={12.3} y={0.01} material="violet" />
       <ShadowFloor opacity={0.28} y={0.03} />
-      <SceneBall radius={0.55} follow={(at, slot) => at.set(mix(2.6, 0.75, smooth(slot.scroll)), 0.56, mix(1.9, 0.9, smooth(slot.scroll)))} />
+      <SceneBall radius={0.55} follow={(at, slot) => at.set(mix(1.8, 0.75, smooth(slot.scroll)), 0.56, mix(1.3, 0.9, smooth(slot.scroll)))} />
     </>
   );
 }
 
-const BIG: Shot = { eye: [0, 0, 14], target: [0, 0, 0], focal: 1400, center: [470, 390], view: [800, 600] };
+const BIG: Shot = { eye: [0, 0, 14], target: [0, 0, 0], focal: 1180, center: [400, 300], view: [800, 600] };
 /** The ball itself, close enough to see the stitching. Drag to turn it. */
 function BallView() {
   const camera = useCamera();

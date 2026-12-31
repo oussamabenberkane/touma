@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  CapsuleGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, NoBlending, SphereGeometry, Vector3, type PerspectiveCamera,
-} from "three";
-import { BallModel, ballSpin, kit, smooth, turnBall, useCamera, useScene } from "../kit";
+import { Group, Mesh, MeshBasicMaterial, NoBlending, Vector3, type PerspectiveCamera } from "three";
+import { createTouma, type Touma } from "../game/avatar";
+import { BallModel, ballSpin, kit, smooth, turnBall, useCamera, useScene, useSlot } from "../kit";
 import type { Slot } from "../../store";
 
 /** Seconds the ball takes to cross. */
@@ -18,40 +17,9 @@ const DISTANCE = TALL / 2 / Math.tan((FOV * Math.PI) / 360);
 const FACE = [0.45, 0.2] as const;
 const BALL = 0.1;
 
-interface Avatar {
-  root: Group;
-  head: (out: Vector3) => Vector3;
-  update: (dt: number) => void;
-  dispose: () => void;
-}
-
-/** Stands in for the avatar until it exists. Same space: metres, feet at the origin. */
-function placeholder(): Avatar {
-  const root = new Group();
-  const material = new MeshStandardMaterial({ color: kit().color.violet, roughness: 0.6 });
-  const torso = new CapsuleGeometry(0.19, 0.42, 6, 18);
-  const arm = new CapsuleGeometry(0.052, 0.52, 4, 10);
-  const head = new SphereGeometry(0.11, 24, 18);
-  const part = (geometry: CapsuleGeometry | SphereGeometry, x: number, y: number) => {
-    const mesh = new Mesh(geometry, material);
-    mesh.position.set(x, y, 0);
-    root.add(mesh);
-  };
-  part(torso, 0, 1.22);
-  part(arm, -0.27, 1.17);
-  part(arm, 0.27, 1.17);
-  part(head, 0, 1.71);
-  return {
-    root,
-    head: (out: Vector3) => out.set(0, 1.71, 0),
-    update: () => {},
-    dispose: () => [material, torso, arm, head].forEach((item) => item.dispose()),
-  };
-}
-
 interface Frame {
   camera: PerspectiveCamera;
-  player: Avatar;
+  player: Touma;
   state: { p: number; face: Vector3 };
   cover: Mesh;
   ball: Group;
@@ -81,7 +49,7 @@ function draw(slot: Slot, dt: number, { camera, player, state, cover, ball }: Fr
 
   // The edge starts and ends just outside the frame, ball included.
   const edge = x - WIDE / 2 - BALL * 1.5 + smooth(state.p) * (WIDE + BALL * 3);
-  cover.position.set(edge + 2, y, 0.6);
+  cover.position.set(edge + 2, y, 0.45);
   ball.position.set(edge, y - 0.3 + Math.sin(state.p * Math.PI) * 0.35, 0.65);
   ball.visible = state.p > 0 && state.p < 1;
   if (state.p !== before) turnBall(dt * 6);
@@ -94,10 +62,17 @@ function draw(slot: Slot, dt: number, { camera, player, state, cover, ball }: Fr
  */
 export function PortraitScene() {
   const camera = useCamera();
-  const [player] = useState(placeholder);
+  const { lite } = useSlot();
+  const [player] = useState(() => {
+    const touma = createTouma({ lite, pose: "stand" });
+    // She faces +x: turned to the camera, a little to one side as in the photo.
+    touma.root.rotation.y = -Math.PI / 2 + 0.3;
+    return touma;
+  });
   const [eraser] = useState(
-    // Black with no opacity and no blending writes empty pixels.
-    () => new MeshBasicMaterial({ color: 0x000000, opacity: 0, blending: NoBlending, depthTest: false, depthWrite: false }),
+    // Black with no opacity and no blending writes empty pixels. `transparent` draws it after
+    // the shirt number, which is see-through too.
+    () => new MeshBasicMaterial({ color: 0x000000, opacity: 0, blending: NoBlending, transparent: true, depthWrite: false }),
   );
   const cover = useRef<Mesh>(null);
   const ball = useRef<Group>(null);

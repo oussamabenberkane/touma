@@ -16,7 +16,7 @@ export const fr = {
   pending: "à venir",
   position: { middleBlocker: "Centrale" },
   hand: { right: "Droite", left: "Gauche", both: "Les deux" },
-  portrait: { show: "Voir mon avatar 3D", back: "Voir ma photo", soon: "Avatar 3D à venir", alt: "Touma assise dans l’herbe, souriante, avec des lunettes" },
+  portrait: { show: "Voir mon avatar 3D", back: "Voir ma photo", soon: "Avatar en cours", alt: "Touma assise dans l’herbe, souriante, avec des lunettes" },
   hero: { cta: "Me contacter", secondary: "Voir mon CV", factsLabel: "Informations clés" },
   facts: {
     number: "Numéro",

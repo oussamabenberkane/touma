@@ -270,7 +270,11 @@
   }
 
   .profileScene {
-    --tall: 7.5rem;
+    --tall: 6.5rem;
+  }
+
+  .profileGrid .rows > div {
+    padding-block: 0.3rem;
   }
 
   .profileLead {
@@ -285,6 +289,10 @@
 
   .profileScene {
     --tall: 18rem;
+  }
+
+  .profileGrid .rows > div {
+    padding-block: 0.45rem;
   }
 
   .profileLead {

@@ -1,10 +1,12 @@
 import { COURT, courtLines, createCamera, flight, netMesh, toPath } from "@/lib/court/geometry";
+import { PASS, contactShot } from "../shots";
 import { Ball } from "./ball";
 import styles from "./fallbacks.module.css";
 
 const { halfWidth: w, netTop } = COURT;
-const project = createCamera({ eye: [-9, 9, 15], target: [1, 0.8, 0], focal: 860, center: [400, 330] });
-const serve = flight([-7.5, 1, 1], [5.2, 1.2, -0.6], 3.4);
+/** Framed like the end of the live scene. */
+const project = createCamera(contactShot());
+const serve = flight(PASS.from, PASS.to, PASS.lift);
 const ball = project(serve[19]);
 
 /** The ball crosses the net: over to the scout. Sits on violet. */
@@ -18,7 +20,7 @@ export function ContactFallback() {
         <path key={s} d={toPath(project, [[0, 0, s * (w + 0.8)], [0, netTop + 0.1, s * (w + 0.8)]])} stroke="var(--floor)" strokeWidth="7" strokeLinecap="round" />
       ))}
       <path d={toPath(project, serve.slice(0, 20))} fill="none" stroke="var(--floor)" strokeWidth="3" strokeDasharray="2 11" strokeLinecap="round" />
-      <Ball cx={ball.x} cy={ball.y} r={30} yaw={0.9} pitch={0.5} />
+      <Ball cx={ball.x} cy={ball.y} r={0.6 * ball.scale} yaw={0.9} pitch={0.5} />
     </svg>
   );
 }

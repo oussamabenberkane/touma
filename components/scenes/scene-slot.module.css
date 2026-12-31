@@ -83,6 +83,18 @@
   background: var(--lilac-deep);
 }
 
+/* This court fills the lower corners. */
+.slot[data-scene="play"] > .pause {
+  top: 0.75rem;
+  bottom: auto;
+}
+
+/* The ball's flight starts in the lower left corner. */
+.slot[data-scene="availability"] > .pause {
+  left: auto;
+  right: 0.75rem;
+}
+
 .slot[data-scene="opening"] > .pause {
   left: 8%;
   bottom: 3.5rem;

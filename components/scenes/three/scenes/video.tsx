@@ -1,17 +1,13 @@
 import { useState } from "react";
 import type { Vector3 } from "three";
-import { COURT, TEAM, type Vec3 } from "@/lib/court/geometry";
-import type { Shot } from "../../shots";
+import { COURT, TEAM } from "@/lib/court/geometry";
+import { SERVE, videoShot } from "../../shots";
 import { POSES, newFigure, setPose, type Figure } from "../figures";
 import {
-  CourtLines, Dots, Light, Net, SceneBall, ShadowFloor, Slab, Team, aim, arc, kit, mix, smooth, useCamera, useScene, useSlot,
+  CourtLines, Dots, Light, Net, SceneBall, ShadowFloor, Slab, Team, aim, arc, kit, smooth, useCamera, useScene, useSlot,
 } from "../kit";
 
-/** From behind the end line, where match video is usually filmed. */
-const SHOT: Shot = { eye: [-17, 5, 0], target: [0, 1.4, 0], focal: 1500, center: [800, 500], view: [1600, 900] };
-const FROM: Vec3 = [-8.6, 1.5, -2.9];
-const TO: Vec3 = [3.2, 3.3, 1.9];
-const serve = (out: Vector3, t: number) => arc(out, FROM, TO, 2.1, t);
+const serve = (out: Vector3, t: number) => arc(out, SERVE.from, SERVE.to, SERVE.lift, t);
 
 function brace(team: Figure[], rivals: Figure[], t: number) {
   team.forEach((figure, i) => setPose(figure, POSES.stand, POSES.ready, 0.5 + 0.5 * smooth(t * 2 - i * 0.12)));
@@ -34,7 +30,7 @@ export function VideoScene() {
   useScene((slot) => {
     const t = slot.scroll;
     brace(team, rivals, t);
-    aim(camera, { ...SHOT, eye: [mix(-17.6, -16, t), mix(5.6, 4.6, t), mix(-0.8, 0.8, t)] });
+    aim(camera, videoShot(t));
   });
   return (
     <>

@@ -1,16 +1,15 @@
 import { useRef } from "react";
 import type { Group } from "three";
-import type { Shot } from "../../shots";
+import { CORNER_SHOT, tapeShot, type Shot } from "../../shots";
 import {
   BallModel, Light, SceneBall, ShadowFloor, Slab, aim, kit, mix, smooth, useCamera, useScene, useSlot,
 } from "../kit";
 
-const TAPE: Shot = { eye: [-6, 2.35, -0.6], target: [0, 1.66, 0], focal: 1200, center: [400, 300], view: [800, 600] };
 /** The tape of the net up close, the ball rolling along it. */
 function TapeView() {
   const camera = useCamera();
   const k = kit();
-  useScene((slot) => aim(camera, { ...TAPE, eye: [-6, 2.35, mix(-1.6, 0.7, slot.scroll)] }));
+  useScene((slot) => aim(camera, tapeShot(slot.scroll)));
   return (
     <>
       <color attach="background" args={[k.color.lilac]} />
@@ -27,12 +26,11 @@ function TapeView() {
   );
 }
 
-const CORNER: Shot = { eye: [2.6, 5.6, 6.6], target: [0, 0, 0.1], focal: 900, center: [400, 300], view: [800, 600] };
 /** Where two lines meet. The ball rolls in and stays inside the court. */
 function LinesView() {
   const camera = useCamera();
   const k = kit();
-  useScene((slot) => aim(camera, CORNER, 0.12 * (1 - slot.scroll)));
+  useScene((slot) => aim(camera, CORNER_SHOT, 0.12 * (1 - slot.scroll)));
   return (
     <>
       <color attach="background" args={[k.color.lilacDeep]} />

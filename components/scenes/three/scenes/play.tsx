@@ -1,16 +1,12 @@
 import { useMemo, useRef, useState } from "react";
 import type { Group, Vector3 } from "three";
 import { COURT, TEAM, type Vec3 } from "@/lib/court/geometry";
-import type { Shot } from "../../shots";
+import { playShot } from "../../shots";
 import { POSES, newFigure, place, setPose, type Figure } from "../figures";
 import {
-  CourtLines, Dots, Light, Net, SceneBall, ShadowFloor, Slab, Team, aim, arc, between, clamp, kit, mix, smooth, span,
+  CourtLines, Dots, Light, Net, SceneBall, ShadowFloor, Slab, Team, aim, arc, clamp, kit, mix, smooth, span,
   useCamera, useScene, useSlot,
 } from "../kit";
-
-/** From straight above, like the still, then leaning in to see the players. */
-const ABOVE: Shot = { eye: [0, 22, 0.6], target: [0, 0, 0], focal: 1408, center: [640, 330], view: [960, 660] };
-const LEAN: Shot = { eye: [-4.6, 13.5, 13.5], target: [-1.5, 0.3, 0], focal: 1330, center: [500, 330], view: [960, 660] };
 
 const DIG: Vec3 = [TEAM[6][0] + 0.55, 0.95, TEAM[6][2]];
 const HAND: Vec3 = [TEAM[2][0], 2.25, TEAM[2][2]];
@@ -97,7 +93,7 @@ export function PlayScene() {
     const t = slot.time % T.end;
     direct(team, five, rivals, t);
     const slow = smooth(span(t, T.set - 0.2, T.set + 0.7)) - smooth(span(t, T.choose, T.hit));
-    aim(camera, between(ABOVE, LEAN, 0.25 + 0.75 * smooth(slot.scroll)), slot.yaw + 0.05 * slow, slot.pitch);
+    aim(camera, playShot(smooth(slot.scroll), slot.yaw + 0.05 * slow, slot.pitch));
     // One turn of the ring is the second she has to decide.
     const beads = ring.current?.children ?? [];
     const lit = span(t, T.set, T.choose - 0.2) * beads.length;

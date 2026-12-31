@@ -40,7 +40,8 @@ export function TextField({ name, label, value, onChange, hint, long, numeric, t
   const field = useField(name, hint);
   const shared = {
     ...field.control,
-    value: value ?? "",
+    // Saved numbers come back with a point; French is written with a comma.
+    value: typeof value === "number" ? String(value).replace(".", ",") : value ?? "",
     lang,
     onChange: (event: { target: { value: string } }) => onChange(event.target.value),
   };

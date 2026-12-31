@@ -19,6 +19,16 @@ export async function setMessageStatus(id: string, status: "read" | "done"): Pro
   });
 }
 
+/** Opening a message marks it as read, unless it was already handled. */
+export async function openMessage(id: string): Promise<ActionResult> {
+  return asAdmin(async () => {
+    if (!isId(id)) return failure(gone);
+    await query("update messages set status = 'read' where id = $1 and status = 'new'", [id]);
+    refresh();
+    return { ok: true };
+  });
+}
+
 /** Takes a real message out of the suspicious ones. */
 export async function trustMessage(id: string): Promise<ActionResult> {
   return asAdmin(async () => {

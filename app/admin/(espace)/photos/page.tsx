@@ -6,6 +6,9 @@ import { isStorageConfigured } from "@/lib/media/config";
 
 export const metadata: Metadata = { title: "Photos et vidéos" };
 
+/** Waits for the session: nothing private can be shown in advance. */
+export const instant = false;
+
 export default async function Page() {
   const media = await getMedia();
   return (

@@ -10,6 +10,57 @@ npm run build
 npm run lint
 ```
 
+Without a database the site shows `lib/content/seed.ts`, the contact form says it cannot send, and
+`/admin` stays closed. For the real thing, connect the services:
+
+1. `npx vercel link`, then `npx vercel env pull .env.local`. It brings the Neon and Blob settings.
+   Production and Preview secrets are not pulled: put your own `BETTER_AUTH_SECRET` in `.env.local`.
+2. `npm run db:setup` creates the tables and fills the empty sections from the seed. Run it again
+   after adding a file to `db/migrations/`. It never overwrites what was edited in the admin.
+3. Give someone access (below).
+
+| Variable | Use |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres, set by the Vercel integration |
+| `DATABASE_URL_UNPOOLED` | Direct address, used by `db:setup` when present |
+| `BETTER_AUTH_SECRET` | Protects sign-in and hides visitors' addresses. 32 random characters or more |
+| `BETTER_AUTH_URL` | Optional public address for sign-in, otherwise taken from each request |
+| `BLOB_READ_WRITE_TOKEN` or `BLOB_STORE_ID` | Vercel Blob, for photos and videos |
+| `NEXT_PUBLIC_SITE_URL` | Public address for links, previews and admin invitations |
+
+**Local, preview and online share one database and one file store.** An edit on `localhost` is live.
+
+## Who can enter the admin
+
+There is no public sign-up. Create a private link and send it to one person:
+
+```bash
+npm run admin -- invite "Touma" her@address.com   # works once, for 48 hours; she chooses her password
+npm run admin -- list
+npm run admin -- remove her@address.com           # removes access and ends open sessions
+```
+
+For a forgotten password, run `invite` again with the same address. Links start with
+`NEXT_PUBLIC_SITE_URL`, or `localhost` without it.
+
+## The admin (`app/admin/`)
+
+- In French, for a phone. Saving is live at once: `updateTag("site-content")` refreshes the pages,
+  the CV and the metadata.
+- `proxy.ts` only sends signed-out visitors to the sign-in page. The real check is `requireAdmin()` on
+  every page, `asAdmin()` in every action and `getAdmin()` before every upload. Keep all three.
+- Saves carry a version, so two open tabs cannot silently overwrite each other.
+- Photos and videos go straight from the browser to Blob. The browser removes location and other
+  metadata first, and `lib/media/server.ts` checks the stored file. Limits are in `lib/media/config.ts`.
+- A photo or video replaces the drawn scene through `SceneSlot`'s `media`. Hidden ones stay stored.
+- Contact messages: `app/actions/contact.ts` validates, sets aside bot-like messages as "Suspects" and
+  limits senders per hour. They are read in the admin only; no email is sent.
+
+## Going online
+
+Every push to `main` publishes on Vercel (functions in Frankfurt, beside the database). The
+`vercel.app` address asks for a Vercel login until that protection is removed or a domain is added.
+
 ## Design tokens (`app/tokens.css`)
 
 "White court, violet lines". Components use token names, never raw colors.
@@ -24,15 +75,16 @@ npm run lint
 ## Content (`lib/content/`)
 
 - `getSiteContent(locale)` in `index.ts` is the only way pages read player facts, media, career,
-  references and editable copy. To plug in a database, change that function and nothing else.
-- `types.ts` is the contract, `seed.ts` the current source.
+  references and editable copy. It reads the database, or the seed when there is none.
+- `types.ts` is the contract. `sections.ts` describes what is stored: one record per section, both
+  languages together. `schemas.ts` checks every save. `seed.ts` is the starting content.
 - `null` means "not known yet" and renders as a marked placeholder. Never replace it with a guess.
 - `facts.ts` turns raw values into labelled, localized ones for the site and the CV.
 - Fixed interface text lives in `lib/i18n/dictionaries/`. `fr.ts` defines the keys; a key missing
   from `en.ts` fails the build.
 - `lib/site.ts` holds `published: false`. While false, every page is `noindex` and the
   sitemap is empty. Set `NEXT_PUBLIC_SITE_URL` to the public address when there is one.
-- Images on another host (Vercel Blob) need `images.remotePatterns` in `next.config.ts`.
+- `next.config.ts` allows images from this project's own Blob store only.
 
 ## Scene slots (`components/scenes/`)
 
@@ -96,9 +148,8 @@ Nothing of the game is downloaded or drawn before the visitor presses its button
 ## Who changes what
 
 - **Scenes and animation:** `components/scenes/` and new files under it. Keep `SceneSlot`'s props.
-- **Admin, database, uploads, form:** `lib/content/index.ts` and new files beside it,
-  `components/contact/contact-form.tsx` (a stub that says it is not connected), new routes for the
-  admin. `proxy.ts` only redirects `/` to a language.
+- **Admin, database, uploads, form:** `app/admin/`, `app/api/`, `app/actions/`, `components/admin/`,
+  `components/contact/`, `lib/` (except `lib/court/`), `db/`, `scripts/` and `proxy.ts`.
 - **Shared:** `app/tokens.css`, `lib/i18n/dictionaries/`, `lib/content/types.ts`. Add, avoid renaming.
 
 Never commit `.env` files.

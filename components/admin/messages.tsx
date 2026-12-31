@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { deleteMessage, setMessageStatus, trustMessage } from "@/app/admin/actions/messages";
+import { deleteMessage, openMessage, setMessageStatus, trustMessage } from "@/app/admin/actions/messages";
 import type { ClubMessage } from "@/lib/admin/data";
 import type { ActionResult } from "@/lib/admin/result";
 import styles from "./admin.module.css";
@@ -36,6 +36,8 @@ export function Messages({ messages, more }: { messages: ClubMessage[]; more: bo
 
 function Message({ message }: { message: ClubMessage }) {
   const [pending, start] = useTransition();
+  // Kept apart from the buttons, so that they work as soon as the message opens.
+  const [, startOpening] = useTransition();
   const [error, setError] = useState("");
   const isNew = message.status === "new";
   const run = (action: () => Promise<ActionResult>) =>
@@ -49,7 +51,7 @@ function Message({ message }: { message: ClubMessage }) {
       className={styles.message}
       data-new={isNew}
       onToggle={(event) => {
-        if (event.currentTarget.open && isNew) run(() => setMessageStatus(message.id, "read"));
+        if (event.currentTarget.open && isNew) startOpening(async () => void (await openMessage(message.id).catch(() => null)));
       }}
     >
       <summary>

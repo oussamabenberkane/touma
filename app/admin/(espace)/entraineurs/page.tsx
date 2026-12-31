@@ -5,6 +5,9 @@ import { getSection } from "@/lib/admin/data";
 
 export const metadata: Metadata = { title: "Avis des entraîneurs" };
 
+/** Waits for the session: nothing private can be shown in advance. */
+export const instant = false;
+
 export default async function Page() {
   const record = await getSection("references");
   return (

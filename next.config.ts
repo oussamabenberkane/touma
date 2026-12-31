@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Development prints the arguments of server actions, and one of them is a new password.
+  logging: { serverFunctions: false },
   images: {
     // Only our own file store, so nobody can resize other sites' images through this one.
     remotePatterns: mediaHost ? [{ protocol: "https", hostname: mediaHost, pathname: "/medias/**" }] : [],

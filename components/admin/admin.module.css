@@ -480,6 +480,14 @@ textarea.input {
 }
 
 /* Photos and videos */
+.mediaPart + .mediaPart {
+  margin-top: 3rem;
+}
+
+.mediaPart .groupTitle {
+  margin-bottom: 0.9rem;
+}
+
 .mediaList {
   display: grid;
   gap: 1.5rem;

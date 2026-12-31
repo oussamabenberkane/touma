@@ -34,7 +34,7 @@ export function MediaManager({ media, canUpload }: { media: StoredMedia[]; canUp
           L’espace de stockage n’est pas encore relié : tu ne peux pas envoyer de photo ni de fichier vidéo pour l’instant. Les liens YouTube et Vimeo marchent.
         </p>
       )}
-      <section>
+      <section className={styles.mediaPart}>
         <h2 className={styles.groupTitle}>Photo d’accueil</h2>
         {hero ? (
           <List items={[hero]} />
@@ -44,12 +44,12 @@ export function MediaManager({ media, canUpload }: { media: StoredMedia[]; canUp
           </p>
         )}
       </section>
-      <section>
+      <section className={styles.mediaPart}>
         <h2 className={styles.groupTitle}>Photos</h2>
         {canUpload ? <AddFile kind="photo" /> : null}
         {photos.length ? <List items={photos} /> : <p className={`${styles.empty} ${styles.add}`}>Aucune photo dans la galerie. Le site montre des vues du terrain en attendant.</p>}
       </section>
-      <section>
+      <section className={styles.mediaPart}>
         <h2 className={styles.groupTitle}>Vidéos</h2>
         <p className={styles.intro}>Le site montre une seule vidéo : la première de la liste qui n’est pas masquée.</p>
         <AddLink />

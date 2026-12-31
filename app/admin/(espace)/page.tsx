@@ -6,6 +6,9 @@ import { AdminLink } from "@/components/admin/unsaved";
 import { getOverview } from "@/lib/admin/data";
 import { partStates } from "@/lib/admin/missing";
 
+/** Waits for the session: nothing private can be shown in advance. */
+export const instant = false;
+
 export default async function AdminHome() {
   const { admin, sections, media, unread, suspects } = await getOverview();
   const states = partStates(sections, media);

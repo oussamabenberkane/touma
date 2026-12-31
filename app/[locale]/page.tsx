@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
+import { SceneLabels } from "@/components/scenes/scene-labels";
 import { AvailabilitySection } from "@/components/sections/availability";
 import { Career } from "@/components/sections/career";
 import { Contact } from "@/components/sections/contact";
+import { Game } from "@/components/sections/game";
 import { Gallery } from "@/components/sections/gallery";
 import { Opening } from "@/components/sections/opening";
 import { Play } from "@/components/sections/play";
@@ -28,15 +30,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <JsonLd data={personJsonLd(content, t, locale)} />
       <Header locale={locale} t={t} name={content.player.name} />
       <main id="main" tabIndex={-1}>
-        <Opening {...section} />
-        <Profile {...section} />
-        <Play {...section} />
-        <Video {...section} />
-        <AvailabilitySection {...section} />
-        <Career {...section} />
-        <Gallery {...section} />
-        <References {...section} />
-        <Contact {...section} />
+        <SceneLabels labels={t.scenes}>
+          <Opening {...section} />
+          <Profile {...section} />
+          <Play {...section} />
+          <Video {...section} />
+          <AvailabilitySection {...section} />
+          <Career {...section} />
+          <Gallery {...section} />
+          <References {...section} />
+          <Game {...section} />
+          <Contact {...section} />
+        </SceneLabels>
       </main>
       <Footer locale={locale} t={t} name={content.player.name} />
     </>

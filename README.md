@@ -68,11 +68,31 @@ Touma and clubs in: Vercel project, Settings, Deployment Protection, change "All
 "White court, violet lines". Components use token names, never raw colors.
 
 - `--floor` and `--lilac` are the space, `--violet` the lines, headings and buttons, `--ink` the text.
-- `--ball` is yellow and belongs to the ball only: never text, never a button.
+- `--accent` is the ball's yellow, `--accent-soft` its pale version. They mark secondary things: the stroke
+  under a heading, dots, the current language, her position, the photo's button. Text on them is `--ink`.
+  Yellow is never text or a thin line on white, and never the main button: that one is violet.
 - Shapes are straight like a court line or round like the ball.
-- Bodoni Moda (`--display`) for headings and key figures, Figtree (`--text`) for everything else.
+- Outfit (`--display`) for headings and key figures, Figtree (`--text`) for everything else. Only the link
+  preview image (`opengraph-image.tsx`) still uses Bodoni Moda.
 - On violet, add `data-tone="violet"` and set `--focus: var(--floor)`.
 - One big unprompted moment: the rally in the opening. Other scenes stay calm. All respect reduced motion.
+
+### One section, one screen
+
+- `--screen` is the height left under the sticky header, `--section` the space above and below a section.
+- A scene keeps its ratio, so its height is limited through its width: `.fit` with `--tall` (most height it
+  may take) and `--ratio`, in `sections.module.css`.
+- On a computer every section fits, from 1024x768 up. On a phone (checked at 375x812) all fit except Profile,
+  with its photo and two lists of facts, and Contact, with its form and privacy text. They stay whole: no
+  hidden text, no scrolling inside a section.
+- Phone rules sit together at the end of each stylesheet, under `max-width: 47.99rem`.
+
+### Her photo (`components/portrait/`)
+
+- `PhotoHero`, in Profile, shows `assets/photos/touma-portrait.jpg`, or the photo marked "Photo d'accueil" in
+  the admin. Pressing it sends the ball across, which turns it into her 3D avatar and back.
+- The 3D (`portrait` scene) is downloaded at the first press only. With reduced motion or without WebGL it
+  swaps to `assets/photos/touma-avatar.webp`: render that again when the avatar changes.
 
 ## Content (`lib/content/`)
 
@@ -104,6 +124,7 @@ The registry in `scene-slot.tsx` lists each id, its ratio and its still picture.
 | `career` | Career | A ball bouncing higher each time | Scrolling moves the ball along |
 | `gallery` | Gallery | `variant` 0 to 2: net, lines, ball | Scrolling rolls the ball. Drag variant 2 to turn it |
 | `contact` | Contact | The ball crosses the net, on violet | The ball crosses once, when it arrives |
+| `portrait` | Profile | Her photo | After a press: the ball crosses and leaves her 3D avatar behind it |
 | `game` | Block game | A frame of the game (`fallbacks/game.webp`) | Only after its button is pressed. Ten balls: read the setter, move, block |
 
 How it works:
@@ -116,6 +137,9 @@ How it works:
 - `three/kit.tsx` has the shared ball, court, net, light and camera; `three/figures.ts` the players
   and their poses. Colors come from the tokens. `aim()` takes the same numbers as `createCamera()`,
   so a scene starts framed like its still.
+- `shots.ts` holds the framing that stills and scenes share. `playShot()`, `videoShot()` and `contactShot()`
+  work out their own zoom so the whole court, the players and the highest ball stay in the picture. Change
+  the framing there, never in only one of the two.
 - `store.ts` holds each slot's scroll, drag and time.
 - The figures stand for positions on court. Never put them beside the scale in metres: that would
   read as a claim about her height or reach.

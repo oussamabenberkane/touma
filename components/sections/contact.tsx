@@ -10,7 +10,7 @@ export function Contact({ content, t, locale }: SectionProps) {
         <div>
           <h2 id="contact-title" className={styles.title}>{t.sections.contact}</h2>
           <p className={styles.lead}>{content.copy.contactIntro}</p>
-          <SceneSlot id="contact" className={styles.contactScene} />
+          <SceneSlot id="contact" className={`${styles.fit} ${styles.contactScene}`} />
         </div>
         <ContactForm t={t.form} locale={locale} />
       </div>

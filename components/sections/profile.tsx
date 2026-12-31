@@ -10,20 +10,22 @@ export function Profile({ content, t, locale }: SectionProps) {
   const season = seasonLabel(content.stats, t);
   return (
     <section id="profile" className={styles.section} aria-labelledby="profile-title">
-      <div className={`${styles.inner} ${styles.split}`}>
-        <div>
-          <h2 id="profile-title" className={styles.title}>{t.sections.profile}</h2>
-          <p className={styles.lead}>{content.copy.profileIntro}</p>
+      <div className={styles.inner}>
+        <h2 id="profile-title" className={styles.title}>{t.sections.profile}</h2>
+        <p className={`${styles.lead} ${styles.profileLead}`}>{content.copy.profileIntro}</p>
+        <div className={styles.profileGrid}>
           <FactList facts={profileFacts(content.player, t, locale)} pending={t.pending} className={styles.rows} />
-          <h3 className={styles.blockTitle}>{t.stats.title}</h3>
-          {hasStats ? (season ? <p className={styles.note}>{season}</p> : null) : (
-            <p className={styles.note}>{t.stats.pending}</p>
-          )}
-          <FactList facts={stats} pending={t.pending} className={styles.rows} />
-        </div>
-        <div>
-          <SceneSlot id="stats" />
-          <p className={styles.note}>{t.stats.net}</p>
+          <div>
+            <h3 className={styles.blockTitle}>{t.stats.title}</h3>
+            {hasStats ? (season ? <p className={styles.note}>{season}</p> : null) : (
+              <p className={styles.note}>{t.stats.pending}</p>
+            )}
+            <FactList facts={stats} pending={t.pending} className={styles.rows} />
+          </div>
+          <div>
+            <SceneSlot id="stats" className={`${styles.fit} ${styles.profileScene}`} />
+            <p className={styles.note}>{t.stats.net}</p>
+          </div>
         </div>
       </div>
     </section>

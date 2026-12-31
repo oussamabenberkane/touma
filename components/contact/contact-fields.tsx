@@ -94,7 +94,7 @@ function Fields({ t, locale, closed = false, onAgain }: Props & { onAgain: () =>
         </div>
         <div className={styles.field}>
           <label htmlFor="contact-message">{t.message}</label>
-          <textarea {...message.control} required rows={4} maxLength={4000} />
+          <textarea {...message.control} required rows={3} maxLength={4000} />
           {message.error}
         </div>
         {/* People never see this field. Automatic senders fill it in. */}

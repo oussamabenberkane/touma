@@ -8,8 +8,16 @@ export function Video({ content, t, locale }: SectionProps) {
   return (
     <section id="video" className={styles.section} aria-labelledby="video-title">
       <div className={styles.inner}>
-        <h2 id="video-title" className={styles.title}>{t.sections.video}</h2>
-        <div className={styles.videoFrame}>
+        <div className={styles.videoGrid}>
+        <div>
+          <h2 id="video-title" className={styles.title}>{t.sections.video}</h2>
+          {video ? (
+            <p className={styles.caption}>{video.title}</p>
+          ) : (
+            <PendingBlock title={t.video.pendingTitle} text={t.video.pendingText} />
+          )}
+        </div>
+        <div className={`${styles.videoFrame} ${styles.fit}`}>
           <SceneSlot
             id="video"
             media={
@@ -27,11 +35,7 @@ export function Video({ content, t, locale }: SectionProps) {
             }
           />
         </div>
-        {video ? (
-          <p className={styles.caption}>{video.title}</p>
-        ) : (
-          <PendingBlock title={t.video.pendingTitle} text={t.video.pendingText} />
-        )}
+        </div>
       </div>
     </section>
   );

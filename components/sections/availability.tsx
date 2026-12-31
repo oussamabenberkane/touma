@@ -17,7 +17,7 @@ export function AvailabilitySection({ content, t, locale }: SectionProps) {
             className={styles.rows}
           />
         </div>
-        <SceneSlot id="availability" />
+        <SceneSlot id="availability" className={`${styles.fit} ${styles.availabilityScene}`} />
       </div>
     </section>
   );

@@ -29,7 +29,8 @@
 }
 
 .quiet:hover {
-  background: var(--lilac-deep);
+  background: var(--accent);
+  color: var(--ink);
 }
 
 /* A fact that is still missing: a dashed line, like a line not painted yet */
@@ -44,9 +45,21 @@
   color: var(--ink-soft);
 }
 
+/* A yellow dot marks what is still to come. */
+.pending::before,
+.pendingTitle::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.35rem;
+  border-radius: var(--round);
+  background: var(--accent);
+}
+
 .pendingBlock {
-  margin-top: 2.25rem;
-  padding: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
   border: 2px dashed var(--violet);
   max-width: 38rem;
 }
@@ -111,7 +124,8 @@
 .links a:hover {
   color: var(--violet);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 4px;
   text-underline-offset: 0.35em;
 }
 
@@ -128,11 +142,12 @@
 }
 
 .languages a[aria-current] {
-  color: var(--violet);
+  color: var(--ink);
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
+  border-radius: var(--round);
+  background: var(--accent);
+  background-clip: content-box;
+  padding-block: 0.4rem;
 }
 
 .headerCta {
@@ -168,7 +183,7 @@
   max-width: calc(var(--page) + 2 * var(--gutter));
   margin-inline: auto;
   padding: 1rem var(--gutter);
-  border-top: 1px solid rgb(255 255 255 / 0.4);
+  border-top: 0.35rem solid var(--accent);
 }
 
 .footerInner > :first-child {

@@ -15,26 +15,38 @@
   max-width: 16ch;
 }
 
+.title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 0.4rem;
+  margin-top: 0.6rem;
+  border-radius: var(--round);
+  background: var(--accent);
+}
+
 .intro {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   max-width: 40ch;
   font-size: var(--size-lead);
   color: var(--ink-soft);
 }
 
 .subtitle {
-  margin-top: 1.75rem;
+  margin-top: 1.1rem;
   font-size: var(--size-subtitle);
 }
 
 .how {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
+  line-height: 1.5;
 }
 
 .controls {
-  margin-top: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: var(--size-small);
   color: var(--ink-soft);
 }
 
@@ -61,7 +73,7 @@
   gap: 0.75rem;
   /* Room for the buttons, so nothing moves when they come and go. */
   min-height: 3.25rem;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .stage {
@@ -69,6 +81,17 @@
   /* Starting the game brings the picture and the score below it into view. */
   scroll-margin: calc(var(--header) + 0.5rem) 0 9rem;
   user-select: none;
+}
+
+/* The picture, its score and its buttons fit on one screen together. */
+@media (min-width: 60rem) {
+  .stage,
+  .score,
+  .actions {
+    width: 100%;
+    max-width: calc((var(--screen) - 12rem) * 1.3333);
+    margin-inline: auto;
+  }
 }
 
 /* Sideways slides move the player, vertical ones still scroll the page. */
@@ -96,8 +119,8 @@
 }
 
 .score {
-  min-height: 5.5rem;
-  margin-top: 1rem;
+  min-height: 4.25rem;
+  margin-top: 0.6rem;
 }
 
 .verdict {

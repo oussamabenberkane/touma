@@ -7,9 +7,17 @@ export function Career({ content, t }: SectionProps) {
   const { career, awards } = content;
   return (
     <section id="career" className={styles.section} aria-labelledby="career-title">
-      <div className={styles.inner}>
-        <h2 id="career-title" className={styles.title}>{t.sections.career}</h2>
-        <SceneSlot id="career" className={styles.careerScene} />
+      <div className={`${styles.inner} ${styles.careerGrid}`}>
+        <div>
+          <h2 id="career-title" className={styles.title}>{t.sections.career}</h2>
+          <SceneSlot id="career" className={styles.careerScene} />
+          {awards.length > 0 ? (
+            <>
+              <h3 className={styles.blockTitle}>{t.career.awards}</h3>
+              <ul className={styles.awards}>{awards.map((award) => <li key={award}>{award}</li>)}</ul>
+            </>
+          ) : null}
+        </div>
         {career.length > 0 ? (
           <ol className={styles.entries}>
             {career.map((entry) => (
@@ -26,12 +34,6 @@ export function Career({ content, t }: SectionProps) {
         ) : (
           <PendingBlock title={t.career.pendingTitle} text={t.career.pendingText} />
         )}
-        {awards.length > 0 ? (
-          <>
-            <h3 className={styles.blockTitle}>{t.career.awards}</h3>
-            <ul>{awards.map((award) => <li key={award}>{award}</li>)}</ul>
-          </>
-        ) : null}
       </div>
     </section>
   );

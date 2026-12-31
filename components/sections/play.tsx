@@ -12,7 +12,7 @@ export function Play({ content }: SectionProps) {
             <h2 id="play-title" className={styles.title}>{playTitle}</h2>
             <p className={styles.lead}>{playIntro}</p>
           </div>
-          <SceneSlot id="play" />
+          <SceneSlot id="play" className={`${styles.fit} ${styles.playScene}`} />
         </div>
         <ul className={styles.values}>
           {playValues.map((value) => (

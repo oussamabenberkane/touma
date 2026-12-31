@@ -8,7 +8,11 @@
   --violet-deep: #46179b;
   --ink: #26123f;
   --ink-soft: #5c4d78;
-  --ball: #ffc82e; /* The ball only. Never text, never a button. */
+  --ball: #ffc82e;
+  /* The ball's yellow for secondary things: markers, highlights, fills. Text on it is --ink.
+     Too pale for text or a thin line that must be seen on white. */
+  --accent: var(--ball);
+  --accent-soft: #ffefbf;
   --focus: var(--violet);
   --alert: #a5123c; /* Errors and deletion, in the admin and the form. */
 
@@ -22,8 +26,8 @@
   /* Type */
   --display: var(--font-display), "Bodoni 72", Didot, Georgia, serif;
   --text: var(--font-text), "Segoe UI", system-ui, sans-serif;
-  --size-hero: clamp(4.5rem, 2.6rem + 8.6vw, 11rem);
-  --size-title: clamp(2.4rem, 1.7rem + 3vw, 4.5rem);
+  --size-hero: clamp(4.5rem, min(2.6rem + 8.6vw, 24svh), 11rem);
+  --size-title: clamp(2.1rem, 1.5rem + 2.2vw, 3.5rem);
   --size-subtitle: clamp(1.45rem, 1.3rem + 0.6vw, 1.85rem);
   --size-lead: clamp(1.13rem, 1.06rem + 0.35vw, 1.35rem);
   --size-body: 1.0625rem;
@@ -31,9 +35,11 @@
 
   /* Space */
   --gutter: clamp(1.25rem, 5vw, 5rem);
-  --section: clamp(4.5rem, 9vw, 8.5rem);
+  --section: clamp(2.25rem, 6svh, 4.5rem);
   --page: 84rem;
   --header: 4.5rem;
+  /* What is left of the screen under the sticky header: a section should fit in it. */
+  --screen: calc(100svh - var(--header));
 
   /* Shape: straight like a court line, or round like the ball */
   --line: 3px;

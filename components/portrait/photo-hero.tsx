@@ -10,7 +10,6 @@ import styles from "./photo-hero.module.css";
 export interface PhotoHeroLabels {
   show: string;
   back: string;
-  soon: string;
 }
 
 /**
@@ -48,8 +47,6 @@ export function PhotoHero({
         <span ref={stage} className={styles.stage} data-scene="portrait" data-to={avatar ? "avatar" : "photo"}>
           {moving ? <SceneMount id="portrait" variant={0} /> : null}
         </span>
-        {/* Until the user approves the face. Not to be published. */}
-        {avatar ? <span className={styles.soon}>{labels.soon}</span> : null}
       </span>
       <span className={styles.label}>{avatar ? labels.back : labels.show}</span>
     </button>

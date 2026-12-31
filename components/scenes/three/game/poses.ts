@@ -42,8 +42,8 @@ export const POSES = {
   stand: pose({}),
   /** At rest and upright, for meeting the visitor. */
   calm: pose({
-    crouch: 0.004, lean: 0, width: 0.115, stagger: 0.02,
-    arms: { hand: [0.03, -0.515, 0.055], elbow: [-1, 0, 0.45], fingers: [0.12, -1, -0.04], palm: [-0.15, 0, -1], curl: 0.3 },
+    crouch: 0.004, lean: 0, width: 0.1, stagger: 0.02,
+    arms: { hand: [0.04, -0.52, 0.022], elbow: [-1, 0, 0.45], fingers: [0.12, -1, -0.04], palm: [-0.15, 0, -1], curl: 0.3 },
   }),
   /** Both arms up, hands open. */
   joy: pose({

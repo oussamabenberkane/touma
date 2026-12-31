@@ -144,7 +144,10 @@ Nothing of the game is downloaded or drawn before the visitor presses its button
 - `three/game/ball.ts` is the flight: gravity, drag, spin, floor and net.
 - `three/game/athlete.ts` solves a body from hand and foot targets, `poses.ts` holds the poses as plain
   numbers, `body.ts` builds the players and their kit, `hall.ts` the hall and the net. No model files.
-- The other scenes keep the simpler figures of `three/figures.ts`.
+- `three/game/touma.ts` is number 5's own head, hair and face: a stylised likeness of Touma, made with her
+  agreement and approved. The other players must never share it. Its reference photos are private: never commit them.
+- `three/game/avatar.ts` gives her alone, for a scene outside the game (`createTouma`). Load it with `import()`.
+- The other scenes keep the simpler figures of `three/figures.ts`, with number 5 in Touma's colours.
 - After changing how the game looks, replace `fallbacks/game.webp` with a new frame of the same ratio.
 
 ## Who changes what

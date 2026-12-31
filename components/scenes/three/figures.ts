@@ -29,11 +29,9 @@ export interface Figure {
   limb: Color;
   /** Side to side sway of the ponytail. */
   sway: number;
-  /** Colours part by part, instead of `body` and `limb`. */
-  dress?: Dress;
 }
 
-/** What one part of a figure is made of. */
+/** What one part of a figure is made of. A `Dress` replaces `body` and `limb` part by part. */
 type Part = "skin" | "hair" | "jersey" | "shorts" | "pads" | "shoes";
 export type Dress = Record<Part, Color>;
 const BONE_PARTS: Part[] = [
@@ -134,8 +132,9 @@ const JOINT: [number, number, boolean][] = [
 ];
 
 /** Writes every figure into two instanced meshes: one of tubes, one of spheres. */
-export function drawFigures(figures: Figure[], bones: InstancedMesh, joints: InstancedMesh, colors: boolean) {
+export function drawFigures(figures: Figure[], bones: InstancedMesh, joints: InstancedMesh, colors: boolean, five?: Figure, own?: Dress) {
   figures.forEach((figure, f) => {
+    const dress = figure === five ? own : undefined;
     solve(figure);
     spin.setFromAxisAngle(UP, figure.yaw);
     origin.set(figure.x, figure.y, figure.z);
@@ -146,12 +145,12 @@ export function drawFigures(figures: Figure[], bones: InstancedMesh, joints: Ins
       turn.setFromUnitVectors(UP, dir.divideScalar(length || 1));
       mid.addVectors(J[a], J[b]).multiplyScalar(0.5);
       bones.setMatrixAt(f * BONES + i, matrix.compose(mid, turn, scale.set(r, length, r)));
-      if (colors) bones.setColorAt(f * BONES + i, figure.dress?.[BONE_PARTS[i]] ?? (body ? figure.body : figure.limb));
+      if (colors) bones.setColorAt(f * BONES + i, dress?.[BONE_PARTS[i]] ?? (body ? figure.body : figure.limb));
     });
     turn.identity();
     JOINT.forEach(([joint, r, body], i) => {
       joints.setMatrixAt(f * JOINTS + i, matrix.compose(J[joint], turn, scale.set(r, joint === N.head ? r * 1.16 : r, r)));
-      if (colors) joints.setColorAt(f * JOINTS + i, figure.dress?.[JOINT_PARTS[i]] ?? (body ? figure.body : figure.limb));
+      if (colors) joints.setColorAt(f * JOINTS + i, dress?.[JOINT_PARTS[i]] ?? (body ? figure.body : figure.limb));
     });
   });
   for (const mesh of [bones, joints]) {

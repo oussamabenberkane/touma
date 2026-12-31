@@ -398,8 +398,7 @@ export function Team({ figures, five }: { figures: Figure[]; five?: Figure }) {
   const k = kit();
   useScene(() => {
     if (!bones.current || !joints.current) return;
-    if (five && !painted.done) five.dress = k.five;
-    drawFigures(figures, bones.current, joints.current, !painted.done);
+    drawFigures(figures, bones.current, joints.current, !painted.done, five, k.five);
     markPainted(painted);
     if (five && number.current) backOf(five, number.current.position, number.current.quaternion);
   });

@@ -1,0 +1,54 @@
+.layout {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+}
+
+.title {
+  font-size: var(--size-title);
+  max-width: 16ch;
+}
+
+.intro {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  font-size: var(--size-lead);
+  color: var(--ink-soft);
+}
+
+.how {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.stage {
+  user-select: none;
+}
+
+.stage[data-playing="true"] {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.score {
+  min-height: 2.2em;
+  margin-top: 1rem;
+  font-family: var(--display);
+  font-size: var(--size-subtitle);
+  line-height: 1.2;
+  color: var(--violet);
+}

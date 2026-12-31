@@ -3,14 +3,16 @@ import { AvailabilityFallback } from "./fallbacks/availability";
 import { CareerFallback } from "./fallbacks/career";
 import { ContactFallback } from "./fallbacks/contact";
 import { GalleryFallback } from "./fallbacks/gallery";
+import { GameFallback } from "./fallbacks/game";
 import { OpeningFallback } from "./fallbacks/opening";
 import { PlayFallback } from "./fallbacks/play";
 import { StatsFallback } from "./fallbacks/stats";
 import { VideoFallback } from "./fallbacks/video";
+import { SceneMount } from "./scene-mount";
 import styles from "./scene-slot.module.css";
 
 export type SceneId =
-  | "opening" | "stats" | "play" | "video" | "availability" | "gallery" | "career" | "contact";
+  | "opening" | "stats" | "play" | "video" | "availability" | "gallery" | "career" | "contact" | "game";
 
 /** The space each scene reserves, and its still picture. */
 const scenes: Record<SceneId, { ratio: string; Fallback: ComponentType<{ variant?: number }> }> = {
@@ -22,6 +24,7 @@ const scenes: Record<SceneId, { ratio: string; Fallback: ComponentType<{ variant
   gallery: { ratio: "4 / 3", Fallback: GalleryFallback },
   career: { ratio: "20 / 7", Fallback: CareerFallback },
   contact: { ratio: "4 / 3", Fallback: ContactFallback },
+  game: { ratio: "4 / 3", Fallback: GameFallback },
 };
 
 /**
@@ -49,9 +52,12 @@ export function SceneSlot({
       style={{ aspectRatio: ratio }}
     >
       {media ?? (
-        <div className={styles.fill} aria-hidden="true">
-          <Fallback variant={variant} />
-        </div>
+        <>
+          <div className={styles.fill} aria-hidden="true">
+            <Fallback variant={variant} />
+          </div>
+          <SceneMount id={id} variant={variant} />
+        </>
       )}
     </div>
   );

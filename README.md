@@ -19,7 +19,7 @@ npm run lint
 - Shapes are straight like a court line or round like the ball.
 - Bodoni Moda (`--display`) for headings and key figures, Figtree (`--text`) for everything else.
 - On violet, add `data-tone="violet"` and set `--focus: var(--floor)`.
-- One unprompted movement: the ball's flight in the opening. It respects reduced motion.
+- One big unprompted moment: the rally in the opening. Other scenes stay calm. All respect reduced motion.
 
 ## Content (`lib/content/`)
 
@@ -36,24 +36,45 @@ npm run lint
 
 ## Scene slots (`components/scenes/`)
 
-`<SceneSlot id="opening" />` reserves a fixed ratio, shows `media` when it is given and a still SVG
-otherwise. The registry in `scene-slot.tsx` lists each id, its ratio and its still picture.
+`<SceneSlot id="opening" />` reserves a fixed ratio and shows `media` when it is given. Otherwise it
+shows a still SVG, and a WebGL scene fades in over it. A slot with media never loads its scene.
+The registry in `scene-slot.tsx` lists each id, its ratio and its still picture.
 
-| id | Section | Still picture |
-| --- | --- | --- |
-| `opening` | Opening | Court from above: pass, set, ball ready for number 5 |
-| `stats` | Profile | The net face on, with a scale in metres |
-| `play` | How I play | Every option the setter has, and the one that solves the point |
-| `video` | Video | The court from behind the end line |
-| `availability` | Availability | A world with volleyball seams |
-| `career` | Career | One bounce per season |
-| `gallery` | Gallery | `variant` 0 to 2: net, lines, ball |
-| `contact` | Contact | The ball crosses the net, on violet |
+| id | Section | Still picture | Live scene |
+| --- | --- | --- | --- |
+| `opening` | Opening | Court from above: pass, set, ball ready for number 5 | Plays that rally once, then holds number 5 in the air. Drag to look, click to replay |
+| `stats` | Profile | The net face on, with a scale in metres | Scrolling bounces the ball above the tape and marks 2.24 m. Drag to look |
+| `play` | How I play | Every option the setter has, and the one that solves the point | Time slows, the options appear, one is chosen. Drag to look |
+| `video` | Video | The court from behind the end line | Scrolling sends the serve over the net |
+| `availability` | Availability | A world with volleyball seams | The world turns. Drag to spin it |
+| `career` | Career | A ball bouncing higher each time | Scrolling moves the ball along |
+| `gallery` | Gallery | `variant` 0 to 2: net, lines, ball | Scrolling rolls the ball. Drag variant 2 to turn it |
+| `contact` | Contact | The ball crosses the net, on violet | The ball crosses once, when it arrives |
+| `game` | Block game | Behind the blocker, three spots at the net | Ten balls: read, move, block. Mouse, touch or keyboard |
+
+How it works:
+
+- `scene-mount.tsx` runs in the page. After the page has loaded and the slot is near the screen, it
+  downloads `three/stage.tsx` (React Three Fiber and three.js) once for all scenes.
+- `three/stage.tsx` owns the only WebGL context. It draws each visible scene and copies the result
+  to that slot's canvas. Off screen or in a hidden tab, nothing is drawn. Far scenes are unmounted.
+- `three/link.ts` hands the ball from scene to scene along the empty page margin, never over text.
+- `three/kit.tsx` has the shared ball, court, net, light and camera; `three/figures.ts` the players
+  and their poses. Colors come from the tokens. `aim()` takes the same numbers as `createCamera()`,
+  so a scene starts framed like its still.
+- `store.ts` holds each slot's scroll, drag and time. `game/game-store.ts` holds the game's rules.
+- The figures stand for positions on court. Never put them beside the scale in metres: that would
+  read as a claim about her height or reach.
+
+Rules to keep:
 
 - `lib/court/geometry.ts` describes the court in metres, y up, origin under the middle of the net.
-  The stills use it, and 3D scenes can use the same numbers.
-- Still pictures are decorative and hidden from screen readers. Scenes should be too.
-- Keep the still as the fallback for reduced motion, missing WebGL and first paint.
+  Stills and scenes share it.
+- The still stays for first paint, reduced motion, missing WebGL and a lost context. The game is the
+  exception to reduced motion, because the visitor starts it.
+- Scenes are hidden from screen readers and hold no unique information.
+- Scenes that move by themselves are listed in `CONTINUOUS` (`store.ts`) and get a pause button.
+- `three/stage.tsx` lists the three.js classes used in JSX. Add a class there before using it.
 
 ## Who changes what
 

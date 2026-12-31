@@ -61,3 +61,63 @@
   color: var(--ink-soft);
   cursor: not-allowed;
 }
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-bottom-color: var(--alert);
+}
+
+.error {
+  color: var(--alert);
+  font-weight: 600;
+  font-size: var(--size-small);
+}
+
+.result:focus {
+  outline: none;
+}
+
+.problem {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-left: var(--line) solid var(--alert);
+  color: var(--alert);
+  font-weight: 600;
+}
+
+.sent {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border-left: var(--line) solid var(--violet);
+  background: var(--lilac);
+}
+
+.sent .sentTitle {
+  font-family: var(--display);
+  font-size: var(--size-subtitle);
+  color: var(--violet);
+}
+
+.sent button {
+  margin-top: 1.25rem;
+}
+
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.privacy {
+  margin-top: 1.5rem;
+  font-size: var(--size-small);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}

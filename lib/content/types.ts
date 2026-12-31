@@ -41,7 +41,9 @@ export interface MediaImage {
 }
 
 export interface MediaVideo {
+  /** A video file, or the player address of a YouTube or Vimeo video when `embed` is true. */
   src: string;
+  embed?: boolean;
   title: string;
   posterSrc: string | null;
   captionsSrc: string | null;

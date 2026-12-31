@@ -10,6 +10,7 @@
   --ink-soft: #5c4d78;
   --ball: #ffc82e; /* The ball only. Never text, never a button. */
   --focus: var(--violet);
+  --alert: #a5123c; /* Errors and deletion, in the admin and the form. */
 
   /* Type */
   --display: var(--font-display), "Bodoni 72", Didot, Georgia, serif;

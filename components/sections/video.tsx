@@ -13,7 +13,9 @@ export function Video({ content, t, locale }: SectionProps) {
           <SceneSlot
             id="video"
             media={
-              video ? (
+              video?.embed ? (
+                <iframe src={video.src} title={video.title} className={styles.embed} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen />
+              ) : video ? (
                 <video controls playsInline preload="metadata" poster={video.posterSrc ?? undefined} aria-label={video.title}>
                   <source src={video.src} />
                   {video.captionsSrc ? (

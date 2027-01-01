@@ -2,7 +2,8 @@ import { PhotoHero } from "@/components/portrait/photo-hero";
 import { SceneSlot } from "@/components/scenes/scene-slot";
 import { FactList } from "@/components/ui/pending";
 import { profileFacts, seasonLabel, statFacts } from "@/lib/content/facts";
-import portrait from "@/assets/photos/touma-portrait.jpg";
+import first from "@/assets/photos/touma-portrait.jpg";
+import portrait from "@/assets/photos/touma-portrait-2.jpg";
 import styles from "./sections.module.css";
 import type { SectionProps } from "./types";
 
@@ -16,8 +17,9 @@ export function Profile({ content, t, locale }: SectionProps) {
         <div className={styles.profilePhoto}>
           <PhotoHero
             photo={content.media.hero?.src ?? portrait}
+            other={first}
             alt={content.media.hero?.alt ?? t.portrait.alt}
-            labels={t.portrait}
+            label={t.portrait.label}
           />
         </div>
         <div>

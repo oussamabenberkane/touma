@@ -12,7 +12,7 @@ import { SceneMount } from "./scene-mount";
 import styles from "./scene-slot.module.css";
 
 export type SceneId =
-  | "opening" | "stats" | "play" | "video" | "availability" | "gallery" | "career" | "contact" | "game" | "portrait";
+  | "opening" | "stats" | "play" | "video" | "availability" | "gallery" | "career" | "contact" | "game";
 
 /** The space each scene reserves, and its still picture. */
 const scenes: Record<SceneId, { ratio: string; Fallback: ComponentType<{ variant?: number }> }> = {
@@ -25,8 +25,6 @@ const scenes: Record<SceneId, { ratio: string; Fallback: ComponentType<{ variant
   career: { ratio: "20 / 7", Fallback: CareerFallback },
   contact: { ratio: "4 / 3", Fallback: ContactFallback },
   game: { ratio: "4 / 3", Fallback: GameFallback },
-  // Her photo is its still picture: `PhotoHero` mounts this one itself.
-  portrait: { ratio: "3 / 4", Fallback: () => null },
 };
 
 /**

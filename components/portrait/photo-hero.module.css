@@ -28,25 +28,12 @@
   transition: opacity 400ms ease-out;
 }
 
-/* With the 3D crossing, the canvas covers the photo itself. Without it, the photo steps aside. */
-.hero[data-avatar="true"][data-moving="false"] .photo {
+/* The other photo lies on top, out of sight until the press. */
+.other {
   opacity: 0;
 }
 
-.still {
-  object-fit: cover;
-}
-
-.stage {
-  position: absolute;
-  inset: 0;
-}
-
-.stage > canvas {
-  transition: none;
-}
-
-.stage[data-live="true"] > canvas {
+.hero[aria-pressed="true"] .other {
   opacity: 1;
 }
 

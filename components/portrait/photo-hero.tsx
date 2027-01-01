@@ -1,54 +1,28 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useRef, useState } from "react";
-import still from "@/assets/photos/touma-avatar.webp";
-import { SceneMount } from "@/components/scenes/scene-mount";
-import { canRender, wakeSlot } from "@/components/scenes/store";
+import { useState } from "react";
 import styles from "./photo-hero.module.css";
 
-export interface PhotoHeroLabels {
-  show: string;
-  back: string;
-}
-
-/**
- * Her photo. The same control turns it into the 3D avatar and back. Without WebGL, or with reduced
- * motion, it swaps to a still picture instead. No 3D is asked for before the first press.
- */
+/** Her photo. A press shows the other one, and the next press comes back. */
 export function PhotoHero({
-  photo, alt, labels,
+  photo, other, alt, label,
 }: {
   photo: StaticImageData | string;
+  other: StaticImageData;
   alt: string;
-  labels: PhotoHeroLabels;
+  label: string;
 }) {
-  const [avatar, setAvatar] = useState(false);
-  const [moving, setMoving] = useState(false);
-  const stage = useRef<HTMLSpanElement>(null);
-
-  const toggle = () => {
-    if (!moving && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && canRender()) setMoving(true);
-    setAvatar(!avatar);
-    if (stage.current) wakeSlot(stage.current, 400);
-  };
+  const [swapped, setSwapped] = useState(false);
+  const sizes = "(min-width: 60rem) 30vw, (min-width: 48rem) 50vw, 90vw";
 
   return (
-    <button type="button" className={styles.hero} data-avatar={avatar} data-moving={moving} onClick={toggle}>
+    <button type="button" className={styles.hero} aria-pressed={swapped} onClick={() => setSwapped(!swapped)}>
       <span className={styles.frame}>
-        <Image
-          src={photo}
-          alt={avatar ? "" : alt}
-          fill
-          sizes="(min-width: 60rem) 30vw, (min-width: 48rem) 50vw, 90vw"
-          className={styles.photo}
-        />
-        {avatar && !moving ? <Image src={still} alt="" fill sizes="(min-width: 60rem) 30vw, 90vw" className={styles.still} /> : null}
-        <span ref={stage} className={styles.stage} data-scene="portrait" data-to={avatar ? "avatar" : "photo"}>
-          {moving ? <SceneMount id="portrait" variant={0} /> : null}
-        </span>
+        <Image src={photo} alt={alt} fill sizes={sizes} className={styles.photo} />
+        <Image src={other} alt="" fill sizes={sizes} className={`${styles.photo} ${styles.other}`} />
       </span>
-      <span className={styles.label}>{avatar ? labels.back : labels.show}</span>
+      <span className={styles.label}>{label}</span>
     </button>
   );
 }

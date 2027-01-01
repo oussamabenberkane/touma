@@ -111,10 +111,8 @@ Search engines stay out until `published` is `true` in `lib/site.ts`.
 
 ### Her photo (`components/portrait/`)
 
-- `PhotoHero`, in Profile, shows `assets/photos/touma-portrait.jpg`, or the photo marked "Photo du profil" in
-  the admin. Pressing it sends the ball across, which turns it into her 3D avatar and back.
-- The 3D (`portrait` scene) is downloaded at the first press only. With reduced motion or without WebGL it
-  swaps to `assets/photos/touma-avatar.webp`: render that again when the avatar changes.
+- `PhotoHero`, in Profile, shows `assets/photos/touma-portrait-2.jpg`, or the photo marked "Photo du profil"
+  in the admin. Pressing it shows `assets/photos/touma-portrait.jpg`, and pressing again comes back.
 
 ## Content (`lib/content/`)
 
@@ -146,7 +144,6 @@ The registry in `scene-slot.tsx` lists each id, its ratio and its still picture.
 | `career` | Career | A ball bouncing higher each time | Scrolling moves the ball along |
 | `gallery` | Gallery | `variant` 0 to 2: net, lines, ball | Scrolling rolls the ball. Drag variant 2 to turn it |
 | `contact` | Contact | The ball crosses the net, on violet | The ball crosses once, when it arrives |
-| `portrait` | Profile | Her photo | After a press: the ball crosses and leaves her 3D avatar behind it |
 | `game` | Block game | A frame of the game (`fallbacks/game.webp`) | Only after its button is pressed. Ten balls: read the setter, move, block |
 
 How it works:

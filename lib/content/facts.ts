@@ -15,6 +15,15 @@ function metres(cm: number | null, locale: Locale): string | null {
   return cm === null ? null : `${number(locale, 2).format(cm / 100)}\u00a0m`;
 }
 
+/**
+ * A reach that is not measured yet shows as a marked estimate from her height.
+ * A measured value entered in the admin replaces it.
+ */
+function reach(measured: number | null, aboveHeight: number, heightCm: number | null, t: Dictionary, locale: Locale) {
+  if (measured !== null || heightCm === null) return metres(measured, locale);
+  return format(t.facts.estimate, { value: metres(heightCm + aboveHeight, locale)! });
+}
+
 function decimal(value: number | null, locale: Locale, digits: number): string | null {
   return value === null ? null : number(locale, digits).format(value);
 }
@@ -49,9 +58,9 @@ export function keyFacts({ player, availability }: SiteContent, t: Dictionary, l
 export function profileFacts(player: PlayerFacts, t: Dictionary, locale: Locale): Fact[] {
   return [
     { label: t.facts.height, value: metres(player.heightCm, locale) },
-    { label: t.facts.standingReach, value: metres(player.standingReachCm, locale) },
-    { label: t.facts.attackReach, value: metres(player.attackReachCm, locale) },
-    { label: t.facts.blockReach, value: metres(player.blockReachCm, locale) },
+    { label: t.facts.standingReach, value: reach(player.standingReachCm, 51, player.heightCm, t, locale) },
+    { label: t.facts.attackReach, value: reach(player.attackReachCm, 112, player.heightCm, t, locale) },
+    { label: t.facts.blockReach, value: reach(player.blockReachCm, 99, player.heightCm, t, locale) },
     { label: t.facts.hand, value: player.dominantHand && t.hand[player.dominantHand] },
     { label: t.facts.birthYear, value: player.birthYear === null ? null : String(player.birthYear) },
     { label: t.facts.nationality, value: player.nationality },

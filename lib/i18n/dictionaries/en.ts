@@ -28,6 +28,7 @@ export const en: Dictionary = {
     standingReach: "Standing reach",
     attackReach: "Attack reach",
     blockReach: "Block reach",
+    estimate: "≈ {value} (estimate)",
     hand: "Dominant hand",
     birthYear: "Birth year",
     nationality: "Nationality",

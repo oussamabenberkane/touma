@@ -26,7 +26,7 @@ export const fr = {
     standingReach: "Allonge bras levé",
     attackReach: "Allonge en attaque",
     blockReach: "Allonge au bloc",
-    estimate: "≈ {value} (estimation)",
+    estimate: "≈ {value}",
     hand: "Main dominante",
     birthYear: "Année de naissance",
     nationality: "Nationalité",

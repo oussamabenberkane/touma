@@ -53,7 +53,7 @@ const localized: Record<
     regions: "Toutes les destinations",
     // The years still need Touma's confirmation.
     nationalTeam: {
-      ...club("2025–2026", "Équipe nationale d’Algérie U21"),
+      ...club("2025–2026", "Équipe nationale d’Algérie"),
       level: "Finaliste de la Coupe d’Afrique",
     },
     awards: ["Finaliste du Championnat arabe U19"],
@@ -64,7 +64,7 @@ const localized: Record<
     contractStatus: "At NCB, 2026–2027 season",
     regions: "Open to any country",
     nationalTeam: {
-      ...club("2025–2026", "Algerian U21 national team"),
+      ...club("2025–2026", "Algerian national team"),
       level: "Africa Cup runner-up",
     },
     awards: ["U19 Arab Championship runner-up"],
@@ -79,9 +79,9 @@ const localized: Record<
 const copy: Record<Locale, EditableCopy> = {
   fr: {
     heroIntro:
-      "J’ai une seconde pour lire le jeu et trouver la solution. Finaliste de la Coupe d’Afrique U21 avec l’Algérie, je suis disponible immédiatement pour un club à l’étranger.",
+      "J’ai une seconde pour lire le jeu et trouver la solution. Finaliste de la Coupe d’Afrique avec l’Algérie, je suis disponible immédiatement pour un club à l’étranger.",
     profileIntro:
-      "Pointue de 1,83 m, née en 2008, en club depuis 2017, finaliste du Championnat arabe U19 et de la Coupe d’Afrique avec l’équipe d’Algérie U21. Et quatre langues pour m’intégrer vite dans une nouvelle équipe.",
+      "Pointue de 1,83 m, née en 2008, en club depuis 2017, finaliste du Championnat arabe U19 et de la Coupe d’Afrique avec l’équipe d’Algérie. Et quatre langues pour m’intégrer vite dans une nouvelle équipe.",
     playTitle: "Une seconde pour trouver la solution",
     playIntro:
       "Ce que j’aime dans le volley, c’est le jeu collectif, l’esprit d’équipe et cette seconde de réflexion où il faut trouver une solution.",
@@ -106,15 +106,15 @@ const copy: Record<Locale, EditableCopy> = {
     contactIntro:
       "Vous cherchez une pointue ? Parlez-moi de votre club, de votre équipe et de votre projet.",
     cvSummary:
-      "Pointue de 1,83 m, je joue en club depuis 2017, j’ai été finaliste du Championnat arabe U19 et de la Coupe d’Afrique avec l’équipe d’Algérie U21, et je parle quatre langues. Mes forces : le jeu collectif, l’esprit d’équipe et la réflexion pour trouver la solution en une seconde. Disponible immédiatement pour un club à l’étranger.",
+      "Pointue de 1,83 m, je joue en club depuis 2017, j’ai été finaliste du Championnat arabe U19 et de la Coupe d’Afrique avec l’équipe d’Algérie, et je parle quatre langues. Mes forces : le jeu collectif, l’esprit d’équipe et la réflexion pour trouver la solution en une seconde. Disponible immédiatement pour un club à l’étranger.",
     seoDescription:
-      "Touma, pointue de 1,83 m, internationale algérienne U21, née en 2008. Disponible immédiatement pour un club de volley à l’étranger. Profil, parcours, CV et contact.",
+      "Touma, pointue de 1,83 m, internationale algérienne, née en 2008. Disponible immédiatement pour un club de volley à l’étranger. Profil, parcours, CV et contact.",
   },
   en: {
     heroIntro:
-      "I have one second to read the play and find the solution. A U21 Africa Cup runner-up with Algeria, I am available immediately for a club abroad.",
+      "I have one second to read the play and find the solution. An Africa Cup runner-up with Algeria, I am available immediately for a club abroad.",
     profileIntro:
-      "A 1.83 m opposite, born in 2008, in club volleyball since 2017, a U19 Arab Championship runner-up and an Africa Cup runner-up with the Algerian U21 team. And four languages to settle quickly into a new team.",
+      "A 1.83 m opposite, born in 2008, in club volleyball since 2017, a U19 Arab Championship runner-up and an Africa Cup runner-up with the Algerian national team. And four languages to settle quickly into a new team.",
     playTitle: "One second to find the solution",
     playIntro:
       "What I love about volleyball is team play, team spirit and that split second of thinking when you have to find a solution.",
@@ -139,9 +139,9 @@ const copy: Record<Locale, EditableCopy> = {
     contactIntro:
       "Are you looking for an opposite? Tell me about your club, your team and your project.",
     cvSummary:
-      "A 1.83 m opposite, I have played in clubs since 2017, I was a U19 Arab Championship runner-up and an Africa Cup runner-up with the Algerian U21 team, and I speak four languages. My strengths: team play, team spirit and the split-second thinking that finds the solution. Available immediately for a club abroad.",
+      "A 1.83 m opposite, I have played in clubs since 2017, I was a U19 Arab Championship runner-up and an Africa Cup runner-up with the Algerian national team, and I speak four languages. My strengths: team play, team spirit and the split-second thinking that finds the solution. Available immediately for a club abroad.",
     seoDescription:
-      "Touma, 1.83 m opposite, Algerian U21 international, born in 2008. Available immediately for a volleyball club abroad. Profile, career, CV and contact.",
+      "Touma, 1.83 m opposite, Algerian international, born in 2008. Available immediately for a volleyball club abroad. Profile, career, CV and contact.",
   },
 };
 

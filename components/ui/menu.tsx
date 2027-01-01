@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import styles from "./ui.module.css";
 
@@ -47,7 +46,7 @@ export function Menu({ links, label, button }: { links: (readonly [href: string,
         <ul className={styles.menuLinks}>
           {links.map(([href, text]) => (
             <li key={href}>
-              <Link href={href} onClick={() => setOpen(false)}>{text}</Link>
+              <a href={href} onClick={() => setOpen(false)}>{text}</a>
             </li>
           ))}
         </ul>

@@ -65,7 +65,7 @@ const thisYear = () => new Date().getFullYear();
 const player = z.object({
   name: text(60),
   jerseyNumber: number(1, 99),
-  position: z.literal("middleBlocker"),
+  position: z.enum(["middleBlocker", "opposite"]),
   heightCm: number(120, 230),
   standingReachCm: number(150, 320),
   attackReachCm: number(180, 380),

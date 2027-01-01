@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PlayerCv } from "@/components/cv/player-cv";
 import styles from "@/components/cv/player-cv.module.css";
@@ -31,9 +30,9 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
       <main id="main" tabIndex={-1} className={styles.page}>
         <div className={styles.tools} data-print="hide">
           <PrintButton label={t.cv.print} />
-          <Link href={`/${locale}`} className={`${ui.button} ${ui.quiet}`}>
+          <a href={`/${locale}`} className={`${ui.button} ${ui.quiet}`}>
             {t.cv.back}
-          </Link>
+          </a>
         </div>
         <PlayerCv content={content} t={t} locale={locale} />
       </main>

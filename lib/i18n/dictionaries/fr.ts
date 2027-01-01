@@ -1,5 +1,5 @@
 export const fr = {
-  meta: { title: "{name}, centrale, volley en salle", cvTitle: "CV de {name}, centrale", jobTitle: "Joueuse de volley-ball, centrale", ogAlt: "{name}, numéro {number}, centrale. Un terrain blanc aux lignes violettes et un ballon jaune." },
+  meta: { title: "{name}, pointue, volley en salle", cvTitle: "CV de {name}, pointue", jobTitle: "Joueuse de volley-ball, pointue", ogAlt: "{name}, numéro {number}, pointue. Un terrain blanc aux lignes violettes et un ballon jaune." },
   skip: "Aller au contenu",
   nav: {
     label: "Navigation principale",
@@ -15,7 +15,7 @@ export const fr = {
     language: "Langue",
   },
   pending: "à venir",
-  position: { middleBlocker: "Centrale" },
+  position: { middleBlocker: "Centrale", opposite: "Pointue" },
   hand: { right: "Droite", left: "Gauche", both: "Les deux" },
   portrait: { label: "Clique-moi", alt: "Touma assise dans l’herbe, souriante, avec des lunettes" },
   hero: { cta: "Me contacter", secondary: "Voir mon CV", factsLabel: "Informations clés" },
@@ -32,7 +32,7 @@ export const fr = {
     languages: "Langues parlées",
   },
   stats: {
-    title: "Mes chiffres au centre",
+    title: "Mes chiffres au filet",
     season: "Saison {season}",
     setsPlayed: "Sets joués",
     blocksPerSet: "Blocs par set",
@@ -104,7 +104,7 @@ export const fr = {
   scenes: { pause: "Mettre les animations en pause", play: "Relancer les animations" },
   game: {
     title: "À vous de bloquer",
-    intro: "Au centre, tout se joue sur la passeuse. Lisez son geste, déplacez-vous, sautez au bon moment.",
+    intro: "Au filet, tout se joue sur la passeuse. Lisez son geste, déplacez-vous, sautez au bon moment.",
     label: "Jeu de bloc. Flèches pour se déplacer, espace pour sauter, Échap pour arrêter.",
     read: {
       title: "Lire la passeuse",

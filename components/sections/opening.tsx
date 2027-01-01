@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SceneSlot } from "@/components/scenes/scene-slot";
 import { FactList } from "@/components/ui/pending";
 import ui from "@/components/ui/ui.module.css";
@@ -18,8 +17,8 @@ export function Opening({ content, t, locale }: SectionProps) {
           </h1>
           <p className={styles.openingIntro}>{copy.heroIntro}</p>
           <div className={styles.actions}>
-            <Link href="#contact" className={`${ui.button} ${ui.primary}`}>{t.hero.cta}</Link>
-            <Link href={`/${locale}/cv`} className={`${ui.button} ${ui.quiet}`}>{t.hero.secondary}</Link>
+            <a href="#contact" className={`${ui.button} ${ui.primary}`}>{t.hero.cta}</a>
+            <a href={`/${locale}/cv`} className={`${ui.button} ${ui.quiet}`}>{t.hero.secondary}</a>
           </div>
         </div>
         <SceneSlot id="opening" className={styles.openingScene} />

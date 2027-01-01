@@ -9,7 +9,7 @@ export interface PlayerFacts {
   name: string;
   jerseyNumber: number | null;
   /** Translated in the dictionaries. */
-  position: "middleBlocker";
+  position: "middleBlocker" | "opposite";
   heightCm: number | null;
   standingReachCm: number | null;
   attackReachCm: number | null;

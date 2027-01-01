@@ -1,7 +1,7 @@
 import type { Dictionary } from "./fr";
 
 export const en: Dictionary = {
-  meta: { title: "{name}, middle blocker, indoor volleyball", cvTitle: "{name}’s CV, middle blocker", jobTitle: "Volleyball player, middle blocker", ogAlt: "{name}, number {number}, middle blocker. A white court with violet lines and a yellow ball." },
+  meta: { title: "{name}, opposite, indoor volleyball", cvTitle: "{name}’s CV, opposite", jobTitle: "Volleyball player, opposite", ogAlt: "{name}, number {number}, opposite. A white court with violet lines and a yellow ball." },
   skip: "Skip to content",
   nav: {
     label: "Main navigation",
@@ -17,7 +17,7 @@ export const en: Dictionary = {
     language: "Language",
   },
   pending: "to come",
-  position: { middleBlocker: "Middle blocker" },
+  position: { middleBlocker: "Middle blocker", opposite: "Opposite" },
   hand: { right: "Right", left: "Left", both: "Both" },
   portrait: { label: "Tap me", alt: "Touma sitting on the grass, smiling, wearing glasses" },
   hero: { cta: "Contact me", secondary: "See my CV", factsLabel: "Key facts" },
@@ -34,7 +34,7 @@ export const en: Dictionary = {
     languages: "Languages spoken",
   },
   stats: {
-    title: "My numbers in the middle",
+    title: "My numbers at the net",
     season: "{season} season",
     setsPlayed: "Sets played",
     blocksPerSet: "Blocks per set",
@@ -106,7 +106,7 @@ export const en: Dictionary = {
   scenes: { pause: "Pause the animations", play: "Play the animations" },
   game: {
     title: "Your turn to block",
-    intro: "In the middle, everything starts with the setter. Read her body, move, and jump at the right moment.",
+    intro: "At the net, everything starts with the setter. Read her body, move, and jump at the right moment.",
     label: "Blocking game. Arrow keys to move, space to jump, Escape to stop.",
     read: {
       title: "Reading the setter",

@@ -1,6 +1,6 @@
 # Touma
 
-Recruitment portfolio of Touma, number 5, indoor middle blocker. French and English, one page per
+Recruitment portfolio of Touma, number 5, indoor opposite. French and English, one page per
 language plus a printable CV.
 
 ```bash

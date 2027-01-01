@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { locales, type Locale } from "@/lib/i18n/config";
 import { format, type Dictionary } from "@/lib/i18n";
 import { Menu } from "./menu";
@@ -6,6 +5,8 @@ import styles from "./ui.module.css";
 
 const languageNames: Record<Locale, string> = { fr: "Français", en: "English" };
 
+// Public links are plain `<a>` on purpose, here and in the other public parts. With Next’s `Link`,
+// a section link did nothing the second time, and the kept hidden pages repeated every section id.
 export function Header({
   locale, t, name, path = "",
 }: {
@@ -36,14 +37,14 @@ export function Header({
   return (
     <header className={styles.header} data-print="hide">
       <div className={styles.headerInner}>
-        <Link href={home} className={styles.brand} aria-label={format(t.nav.home, { name })}>
+        <a href={home} className={styles.brand} aria-label={format(t.nav.home, { name })}>
           {name}
-        </Link>
+        </a>
         <nav aria-label={t.nav.label} className={styles.sections}>
           <ul className={styles.links}>
             {links.map(([href, label]) => (
               <li key={href}>
-                <Link href={href}>{label}</Link>
+                <a href={href}>{label}</a>
               </li>
             ))}
           </ul>
@@ -52,7 +53,7 @@ export function Header({
           <ul className={styles.languages}>
             {locales.map((code) => (
               <li key={code}>
-                <Link
+                <a
                   href={`/${code}${path}`}
                   hrefLang={code}
                   lang={code}
@@ -60,14 +61,14 @@ export function Header({
                   aria-current={code === locale ? "true" : undefined}
                 >
                   {code.toUpperCase()}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
         </nav>
-        <Link href={`${home}#contact`} className={`${styles.button} ${styles.primary} ${styles.headerCta}`}>
+        <a href={`${home}#contact`} className={`${styles.button} ${styles.primary} ${styles.headerCta}`}>
           {t.nav.contact}
-        </Link>
+        </a>
         <Menu links={[...allLinks]} label={t.nav.label} button={t.nav.menu} />
       </div>
     </header>

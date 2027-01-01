@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import ui from "@/components/ui/ui.module.css";
 import type { Dictionary } from "@/lib/i18n/dictionaries/fr";
@@ -141,7 +140,7 @@ export function BlockGame({ t, children }: { t: Dictionary["game"]; children: Re
         <div className={styles.actions}>
           {done ? (
             <>
-              <Link href="#contact" className={`${ui.button} ${ui.primary}`}>{t.contact}</Link>
+              <a href="#contact" className={`${ui.button} ${ui.primary}`}>{t.contact}</a>
               <button type="button" className={`${ui.button} ${ui.quiet}`} onClick={start}>{t.again}</button>
             </>
           ) : waiting ? null : (

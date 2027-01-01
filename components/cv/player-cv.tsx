@@ -10,7 +10,7 @@ const known = (facts: Fact[]) => facts.filter((fact) => fact.value !== null);
 
 /** One A4 page. Everything on it comes from the same content as the site. */
 export function PlayerCv({ content, t, locale }: SectionProps) {
-  const { player, stats, copy, career, references } = content;
+  const { player, stats, copy, career, awards, references } = content;
   const season = seasonLabel(stats, t);
   const seasonFacts = known(statFacts(stats, t, locale));
   const url = absoluteUrl(`/${locale}`);
@@ -71,13 +71,16 @@ export function PlayerCv({ content, t, locale }: SectionProps) {
       <div className={styles.columns}>
         <section>
           <h2>{t.cv.career}</h2>
-          {career.length > 0 ? (
+          {career.length + awards.length > 0 ? (
             <ul className={styles.list}>
               {career.map((entry) => (
                 <li key={entry.id}>
                   <strong>{entry.club}</strong>, {entry.period}
                   {entry.level ? <>, {entry.level}</> : null}
                 </li>
+              ))}
+              {awards.map((award) => (
+                <li key={award}>{award}</li>
               ))}
             </ul>
           ) : (

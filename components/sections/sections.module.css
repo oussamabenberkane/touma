@@ -97,6 +97,13 @@
   justify-self: center;
 }
 
+/* A tablet held upright: her name is larger there, so the court leaves it room. */
+@media (min-width: 48rem) {
+  .openingScene {
+    width: min(112%, max(17rem, (var(--screen) - 32rem) * 1.163));
+  }
+}
+
 @media (min-width: 60rem) {
   .openingGrid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -118,7 +125,7 @@
 
 .factsList {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
+  grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   gap: 0.75rem 1rem;
   padding-block: 0.9rem 1.1rem;
@@ -328,7 +335,7 @@
 
 @media (min-width: 60rem) {
   .playScene {
-    --tall: calc(var(--screen) - 18.5rem);
+    --tall: max(11rem, var(--screen) - 18.5rem);
   }
 }
 
@@ -547,7 +554,7 @@
   }
 
   .contactScene {
-    --tall: calc(var(--screen) - 18rem);
+    --tall: max(9rem, var(--screen) - 18rem);
   }
 
   .availabilityScene {
@@ -702,5 +709,93 @@
 
   .contactGrid {
     gap: 0.75rem;
+  }
+}
+
+/* The narrowest phones */
+@media (max-width: 23.4rem) {
+  .factsList {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+/* A phone on its side: words beside the picture, and no picture taller than the screen. */
+@media (min-width: 35rem) and (max-height: 30rem) and (orientation: landscape) {
+  .openingGrid,
+  .playHead,
+  .split,
+  .videoGrid,
+  .careerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    align-items: center;
+  }
+
+  .openingGrid {
+    padding-block: 0.5rem 0.75rem;
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 1rem + 2.6vw, 2.25rem);
+  }
+
+  .name {
+    font-size: clamp(3.25rem, 18svh, 4.5rem);
+  }
+
+  .openingScene {
+    width: min(108%, (var(--screen) - 1rem) * 1.163);
+    margin: 0;
+    justify-self: center;
+  }
+
+  .profileLayout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* Her photo stays beside the facts while they scroll. */
+  .profilePhoto {
+    position: sticky;
+    top: calc(var(--header) + 1rem);
+  }
+
+  .playScene,
+  .availabilityScene {
+    --tall: calc(var(--screen) - 3rem);
+  }
+
+  .videoFrame {
+    --tall: calc(var(--screen) - 2rem);
+  }
+
+  .careerScene {
+    margin-top: 1rem;
+  }
+
+  .galleryBody {
+    max-width: calc((var(--screen) - 1.5rem) * 2);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery > :first-child {
+    grid-row: span 2;
+  }
+
+  .contactGrid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .contactScene {
+    --tall: max(6rem, var(--screen) - 12rem);
   }
 }

@@ -11,6 +11,21 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Large monitors: everything is in rem, so the whole site grows together, by a quarter at most. */
+@media (min-width: 105rem) and (min-height: 56rem) {
+  html[data-site="public"] {
+    font-size: clamp(100%, 52.3% + 0.4545vw, 125%);
+  }
+}
+
+/* A phone on its side: every line of height counts. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  html[data-site="public"] {
+    --header: 3.25rem;
+    --section: 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

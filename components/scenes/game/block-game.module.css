@@ -89,7 +89,7 @@
   .score,
   .actions {
     width: 100%;
-    max-width: calc((var(--screen) - 15rem) * 1.3333);
+    max-width: calc(max(18rem, var(--screen) - 15rem) * 1.3333);
     margin-inline: auto;
   }
 }
@@ -98,13 +98,6 @@
 .stage[data-playing="true"] {
   touch-action: pan-y;
   cursor: pointer;
-}
-
-/* A taller picture on phones, so the players are large enough to read. */
-@media (max-width: 48rem) {
-  .stage > [data-scene="game"] {
-    aspect-ratio: 1 / 1 !important;
-  }
 }
 
 .start {
@@ -159,6 +152,7 @@
     margin-top: 0.3rem;
   }
 
+  /* A taller picture, so the players are large enough to read. */
   .stage > [data-scene="game"] {
     aspect-ratio: 7 / 6 !important;
   }
@@ -178,5 +172,38 @@
 
   .actions:empty {
     display: none;
+  }
+}
+
+/* A phone on its side: the rules beside the picture, which keeps its score in view. */
+@media (min-width: 35rem) and (max-height: 30rem) and (orientation: landscape) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 1rem + 2.6vw, 2.25rem);
+  }
+
+  .stage,
+  .score,
+  .actions {
+    width: 100%;
+    max-width: calc((var(--screen) - 5rem) * 1.3333);
+    margin-inline: auto;
+  }
+
+  .stage {
+    scroll-margin-bottom: 4.5rem;
+  }
+
+  .stage > [data-scene="game"] {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .start {
+    bottom: 4%;
   }
 }

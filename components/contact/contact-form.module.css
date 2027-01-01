@@ -1,4 +1,5 @@
 .form {
+  container-type: inline-size;
   padding: clamp(1.25rem, 2vw, 1.5rem);
   background: var(--floor);
   color: var(--ink);
@@ -27,14 +28,15 @@
   justify-self: start;
 }
 
-/* Name and club share a line when there is room. */
-@media (min-width: 22rem) {
+/* Name and club share a line when the form itself has room. */
+@container (min-width: 17.5rem) {
   .fields {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: start;
   }
 
-  .fields > :nth-last-child(-n + 3) {
+  /* Everything after them takes the whole line. */
+  .fields > :nth-last-child(-n + 4) {
     grid-column: 1 / -1;
   }
 }
@@ -145,11 +147,6 @@
 
   .fields {
     gap: 0.6rem 0.75rem;
-  }
-
-  /* The e-mail address needs the whole line. */
-  .fields > :nth-last-child(4) {
-    grid-column: 1 / -1;
   }
 
   .field {

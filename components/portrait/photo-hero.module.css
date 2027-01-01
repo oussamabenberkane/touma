@@ -55,11 +55,12 @@
   align-items: center;
   min-height: 2.75rem;
   margin-top: 0.6rem;
-  padding-inline: 1.25rem;
+  padding: 0.3rem 1.25rem;
   border-radius: var(--round);
   background: var(--accent);
   color: var(--ink);
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .hero:hover .label {
@@ -68,13 +69,25 @@
 
 @media (min-width: 48rem) {
   .hero {
-    --tall: min(64svh, 34rem);
+    --tall: min(42svh, 30rem);
   }
 }
 
 @media (min-width: 60rem) {
   .hero {
     --tall: calc(var(--screen) - 10rem);
+  }
+}
+
+/* A phone on its side: the photo and its button fit on one screen. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .hero {
+    --tall: calc(var(--screen) - 6rem);
+  }
+
+  .label {
+    padding-inline: 0.8rem;
+    font-size: var(--size-small);
   }
 }
 

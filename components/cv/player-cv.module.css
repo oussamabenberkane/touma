@@ -144,6 +144,34 @@
   }
 }
 
+/* Narrow screens: the summary takes the whole line, under her name and number. */
+@media screen and (max-width: 39.99rem) {
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+  }
+
+  .head > div {
+    display: contents;
+  }
+
+  .number {
+    grid-area: 1 / 2 / span 2;
+    font-size: clamp(5.5rem, 24vw, 7rem);
+  }
+
+  .summary {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 30rem) {
+  .tools > * {
+    flex: 1 1 100%;
+  }
+}
+
 @page {
   size: A4;
   margin: 12mm 14mm;

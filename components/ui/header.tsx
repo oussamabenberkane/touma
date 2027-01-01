@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { locales, type Locale } from "@/lib/i18n/config";
 import { format, type Dictionary } from "@/lib/i18n";
+import { Menu } from "./menu";
 import styles from "./ui.module.css";
 
 const languageNames: Record<Locale, string> = { fr: "Français", en: "English" };
@@ -22,6 +23,14 @@ export function Header({
     [`${home}#availability`, t.nav.availability],
     [`${home}#career`, t.nav.career],
     [`${home}/cv`, t.nav.cv],
+  ] as const;
+  // The menu has room for every part of the page.
+  const allLinks = [
+    ...links.slice(0, -1),
+    [`${home}#gallery`, t.sections.gallery],
+    [`${home}#references`, t.sections.references],
+    [`${home}#game`, t.game.title],
+    ...links.slice(-1),
   ] as const;
 
   return (
@@ -59,6 +68,7 @@ export function Header({
         <Link href={`${home}#contact`} className={`${styles.button} ${styles.primary} ${styles.headerCta}`}>
           {t.nav.contact}
         </Link>
+        <Menu links={[...allLinks]} label={t.nav.label} button={t.nav.menu} />
       </div>
     </header>
   );

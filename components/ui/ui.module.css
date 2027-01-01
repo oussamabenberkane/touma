@@ -8,6 +8,7 @@
   border-radius: var(--round);
   font: inherit;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--quick), color var(--quick);
@@ -110,7 +111,7 @@
 
 .links {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.2rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -123,6 +124,11 @@
   justify-content: center;
   min-height: 2.75rem;
   text-decoration: none;
+}
+
+/* Wide enough for a finger on a tablet. */
+.links a {
+  padding-inline: 0.65rem;
 }
 
 .links a:hover {
@@ -160,8 +166,77 @@
   white-space: nowrap;
 }
 
-/* Name, languages and button share one line, down to the narrowest phones. */
+/* The sections behind one button, while the row of links has no room */
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--round);
+  background: none;
+  color: var(--violet);
+  cursor: pointer;
+}
+
+.menuButton[aria-expanded="true"] {
+  background: var(--lilac-deep);
+}
+
+.menuPanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - var(--header));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--floor);
+  border-bottom: var(--line) solid var(--violet);
+  box-shadow: 0 1.5rem 2rem -1.5rem color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.menuLinks {
+  display: grid;
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0.25rem var(--gutter) 0.75rem;
+  list-style: none;
+}
+
+.menuLinks a {
+  display: flex;
+  align-items: center;
+  min-height: 2.9rem;
+  border-bottom: 1px solid var(--lilac-deep);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.menuLinks a:hover {
+  color: var(--violet);
+  border-bottom-color: var(--violet);
+}
+
+@media (min-width: 35rem) {
+  .menuLinks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Name, language, button and menu share one line, down to the narrowest phones. */
 @media (max-width: 30rem) {
+  /* Only the language to switch to. */
+  .languages li:has([aria-current]) {
+    display: none;
+  }
+
   .headerInner {
     gap: 0.25rem clamp(0.2rem, 1.5vw, 0.5rem);
   }
@@ -185,6 +260,10 @@
   .sections {
     display: block;
   }
+
+  .menu {
+    display: none;
+  }
 }
 
 /* Footer */
@@ -201,7 +280,7 @@
   gap: 0.5rem 2rem;
   max-width: calc(var(--page) + 2 * var(--gutter));
   margin-inline: auto;
-  padding: 1rem var(--gutter);
+  padding: 1rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
   border-top: 0.35rem solid var(--accent);
 }
 

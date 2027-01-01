@@ -36,7 +36,7 @@
   --size-small: 0.9375rem;
 
   /* Space */
-  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --gutter: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --section: clamp(2.25rem, 6svh, 4.5rem);
   --page: 84rem;
   --header: 4.5rem;

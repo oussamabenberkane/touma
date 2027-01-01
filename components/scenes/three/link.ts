@@ -34,8 +34,10 @@ export function followScroll(slots: Iterable<Slot>, scrollY: number, vh: number,
     for (const slot of slots) if (slot.id === id && linked(slot)) return [slot];
     return [];
   });
-  const gutter = clamp(vw * 0.05, 20, 80);
-  const content = Math.min(vw - 2 * gutter, 84 * 16);
+  // The same numbers as --gutter and --page, which grow with the text on large screens.
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const gutter = clamp(vw * 0.05, 1.25 * rem, 5 * rem);
+  const content = Math.min(vw - 2 * gutter, 84 * rem);
   let trip: Trip | null = null;
 
   present.forEach((slot, i) => {

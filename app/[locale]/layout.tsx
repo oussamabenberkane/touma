@@ -17,7 +17,8 @@ const text = localFont({
   variable: "--font-text",
 });
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+// "cover" lets the colours reach the edges beside a notch. `--gutter` keeps the words clear of it.
+export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -32,7 +33,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} className={`${display.variable} ${text.variable}`}>
+    <html lang={locale} data-site="public" className={`${display.variable} ${text.variable}`}>
       <body id="top">
         <a href="#main" className="skip">
           {getDictionary(locale).skip}

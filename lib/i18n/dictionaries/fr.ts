@@ -3,6 +3,7 @@ export const fr = {
   skip: "Aller au contenu",
   nav: {
     label: "Navigation principale",
+    menu: "Menu",
     home: "{name}, retour à l’accueil",
     profile: "Profil",
     play: "Mon jeu",

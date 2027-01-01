@@ -85,7 +85,11 @@ Search engines stay out until `published` is `true` in `lib/site.ts`.
 - On a computer every section fits, from 1024x768 up. On a phone (checked at 375x812) all fit except Profile,
   with its photo and two lists of facts, and Contact, with its form and privacy text. They stay whole: no
   hidden text, no scrolling inside a section.
-- Phone rules sit together at the end of each stylesheet, under `max-width: 47.99rem`.
+- Phone rules sit together near the end of each stylesheet, under `max-width: 47.99rem`. After them come the rules
+  for a phone on its side (`max-height: 30rem`, landscape): a slimmer header, and words beside the picture.
+- From 1680px wide, `app/globals.css` enlarges the root text size, by 25% at most. Everything is in rem, so the
+  whole public site grows together. The admin does not (`data-site="public"`).
+- Under 64rem the header's links move into `components/ui/menu.tsx`, and under 30rem only the other language shows.
 
 ### Her photo (`components/portrait/`)
 

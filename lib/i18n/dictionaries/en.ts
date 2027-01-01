@@ -5,6 +5,7 @@ export const en: Dictionary = {
   skip: "Skip to content",
   nav: {
     label: "Main navigation",
+    menu: "Menu",
     home: "{name}, back to home",
     profile: "Profile",
     play: "How I play",

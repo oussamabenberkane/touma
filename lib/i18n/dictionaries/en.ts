@@ -141,7 +141,7 @@ export const en: Dictionary = {
     broken: "The game could not load. Reload the page to try again.",
     unavailable: "This game needs 3D graphics, which this browser does not offer.",
   },
-  footer: { cv: "Printable CV", top: "Back to top", visits: "Visits are counted without cookies, without knowing who comes." },
+  footer: { cv: "Printable CV", top: "Back to top" },
   cv: {
     print: "Print or save as PDF",
     back: "Back to the site",

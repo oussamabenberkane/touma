@@ -293,9 +293,3 @@
   align-items: center;
   min-height: 2.75rem;
 }
-
-/* On a line of its own. */
-.footerNote {
-  flex-basis: 100%;
-  font-size: var(--size-small);
-}

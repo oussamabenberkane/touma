@@ -72,8 +72,8 @@ Touma and clubs in: Vercel project, Settings, Deployment Protection, change "All
   under a heading, dots, the current language, her position, the photo's button. Text on them is `--ink`.
   Yellow is never text or a thin line on white, and never the main button: that one is violet.
 - Shapes are straight like a court line or round like the ball.
-- Outfit (`--display`) for headings and key figures, Figtree (`--text`) for everything else. Only the link
-  preview image (`opengraph-image.tsx`) still uses Bodoni Moda.
+- Outfit (`--display`) for headings and key figures, Figtree (`--text`) for everything else. The link
+  preview image (`opengraph-image.tsx`) needs its own fixed-weight Outfit file, `outfit-latin-600-normal.ttf`.
 - On violet, add `data-tone="violet"` and set `--focus: var(--floor)`.
 - One big unprompted moment: the rally in the opening. Other scenes stay calm. All respect reduced motion.
 

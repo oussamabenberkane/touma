@@ -56,6 +56,24 @@ For a forgotten password, run `invite` again with the same address. Links start 
 - Contact messages: `app/actions/contact.ts` validates, sets aside bot-like messages as "Suspects" and
   limits senders per hour. They are read in the admin only; no email is sent.
 
+### The home screen
+
+Messages, what clubs still miss on the site, and visits, above the list of pages to edit.
+`getOverview()` in `lib/admin/data.ts` reads it, `lib/admin/dashboard.ts` does the arithmetic and
+`scoutPoints()` in `lib/admin/missing.ts` holds the checklist and its order. Charts are plain HTML in
+`components/admin/columns.tsx`: one color, and a table with every number.
+
+### Counting visits
+
+- `VisitCounter` runs on the main page and the CV and tells `app/api/visit/route.ts` about an arrival, a page
+  opened or the match video started, each at most once per visit. A reload does not count.
+- `visit_counts` holds totals per day, language and country. No cookie, address or identifier: two visits
+  by the same person count twice, and nobody can tell. Keep it that way, the footer says so.
+- Only the real site counts (`VERCEL_ENV`), because local and preview copies share its database. Devices
+  with an admin session and known robots are left out.
+- Time before the first counted day shows as "not counted yet", never as zero.
+- A YouTube or Vimeo video counts when someone presses inside its player.
+
 ## Going online
 
 Every push to `main` publishes on Vercel (functions in Frankfurt, beside the database) at

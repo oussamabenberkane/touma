@@ -116,19 +116,6 @@
   color: var(--ink-soft);
 }
 
-.unread {
-  background: var(--violet);
-  color: var(--floor);
-}
-
-.unread:hover {
-  background: var(--violet-deep);
-}
-
-.unread .partState {
-  color: inherit;
-}
-
 .legend {
   margin-top: 1rem;
   font-size: var(--size-small);

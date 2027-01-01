@@ -1,0 +1,347 @@
+/* The home screen's overview. Solid lines are done, dashed lines still missing, as in the list below it. */
+.board {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 2.25rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--size-subtitle);
+}
+
+.subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+}
+
+.figure {
+  font-size: 1.2rem;
+  line-height: 1.1;
+}
+
+.figure strong {
+  margin-right: 0.15em;
+  font-family: var(--display);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--violet);
+}
+
+.note {
+  font-size: var(--size-small);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 0.4rem;
+  min-height: 3rem;
+  font-weight: 600;
+  color: var(--violet);
+}
+
+/* Progress: a court line, painted part by part */
+.line {
+  display: flex;
+  gap: 4px;
+}
+
+.line span {
+  flex: 1;
+  height: 10px;
+  border: 2px dashed var(--violet);
+}
+
+.line span[data-painted="true"] {
+  border-style: solid;
+  background: var(--violet);
+}
+
+/* Rows that open a page */
+.rows {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.9rem 0.6rem 1rem;
+  border-left: 5px solid var(--violet);
+  background: var(--lilac);
+  text-decoration: none;
+  transition: background-color var(--quick);
+}
+
+.row[data-missing="true"] {
+  border-left-style: dashed;
+}
+
+.row:hover {
+  background: var(--lilac-deep);
+}
+
+.row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowName,
+.rowText {
+  display: block;
+}
+
+.rowName {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rowText {
+  font-size: var(--size-small);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.details summary {
+  width: fit-content;
+  padding: 0.7rem 0;
+  font-weight: 600;
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Period */
+.periods {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.periods a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.4rem 1.2rem;
+  border: 2px solid var(--violet);
+  border-radius: var(--round);
+  font-weight: 600;
+  color: var(--violet);
+  text-decoration: none;
+}
+
+.periods a:hover {
+  background: var(--lilac);
+}
+
+.periods a[aria-current] {
+  background: var(--violet);
+  color: var(--floor);
+}
+
+/* Bars over time */
+.readout {
+  min-height: 1.5em;
+  font-size: var(--size-small);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.readout strong {
+  color: var(--ink);
+}
+
+.plot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -0.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars {
+  display: flex;
+  height: 9.5rem;
+  border-bottom: 1px solid var(--ink-soft);
+  background: linear-gradient(var(--lilac-deep), var(--lilac-deep)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--lilac-deep), var(--lilac-deep)) 0 50% / 100% 1px no-repeat;
+  touch-action: pan-y;
+}
+
+.slot {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 1px;
+}
+
+.slot[data-active="true"] {
+  background: var(--lilac-deep);
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: var(--violet);
+}
+
+.ticks {
+  display: grid;
+  grid-column: 2;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.ticks span {
+  display: flex;
+  grid-row: 1;
+  justify-content: center;
+  padding-top: 0.3rem;
+  white-space: nowrap;
+}
+
+.ticks span[data-edge="start"] {
+  justify-content: flex-start;
+}
+
+.ticks span[data-edge="end"] {
+  justify-content: flex-end;
+}
+
+.table {
+  width: 100%;
+  max-width: 26rem;
+  border-collapse: collapse;
+  font-size: var(--size-small);
+}
+
+.table :is(th, td) {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--lilac-deep);
+  font-weight: 400;
+  text-align: left;
+}
+
+.table thead th {
+  font-weight: 600;
+}
+
+.table thead th::first-letter {
+  text-transform: uppercase;
+}
+
+.table :is(td, thead th:last-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Parts of a total */
+.shares {
+  display: grid;
+  gap: 1rem;
+}
+
+.share {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  line-height: 1.3;
+}
+
+.shareValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  grid-column: 1 / -1;
+  height: 8px;
+  background: var(--lilac-deep);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--violet);
+}
+
+/* The list of pages to edit */
+.edit {
+  margin-top: 3rem;
+  scroll-margin-top: 5rem;
+}
+
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 3rem;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  color: var(--violet);
+}
+
+@media (min-width: 40rem) {
+  .shares {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  /* The side menu is already there. */
+  .jump {
+    display: none;
+  }
+}

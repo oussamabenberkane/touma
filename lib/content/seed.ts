@@ -35,7 +35,6 @@ const shared = {
     openToAbroad: true,
     availableNow: true,
     availableFrom: null,
-    regions: null,
   },
   // Most recent first.
   clubs: [club("2026–2027", "NCB"), club("2019–2026", "OCA"), club("2017–2019", "USPA")],
@@ -45,12 +44,13 @@ const shared = {
 /** Facts whose wording changes with the language. */
 const localized: Record<
   Locale,
-  { nationality: string; languages: string[]; contractStatus: string; nationalTeam: CareerEntry; awards: string[] }
+  { nationality: string; languages: string[]; contractStatus: string; regions: string; nationalTeam: CareerEntry; awards: string[] }
 > = {
   fr: {
     nationality: "Algérienne",
     languages: ["Français", "Anglais", "Kabyle", "Italien"],
     contractStatus: "Au NCB, saison 2026–2027",
+    regions: "Toutes les destinations",
     // The years still need Touma's confirmation.
     nationalTeam: {
       ...club("2025–2026", "Équipe nationale d’Algérie U21"),
@@ -62,6 +62,7 @@ const localized: Record<
     nationality: "Algerian",
     languages: ["French", "English", "Kabyle", "Italian"],
     contractStatus: "At NCB, 2026–2027 season",
+    regions: "Open to any country",
     nationalTeam: {
       ...club("2025–2026", "Algerian U21 national team"),
       level: "Africa Cup runner-up",
@@ -145,13 +146,13 @@ const copy: Record<Locale, EditableCopy> = {
 };
 
 export function getSeedContent(locale: Locale): SiteContent {
-  const { nationality, languages, contractStatus, nationalTeam, awards } = localized[locale];
+  const { nationality, languages, contractStatus, regions, nationalTeam, awards } = localized[locale];
   const { clubs, ...facts } = shared;
   const [current, ...earlier] = clubs;
   return {
     ...facts,
     player: { ...shared.player, nationality, languages },
-    availability: { ...shared.availability, contractStatus },
+    availability: { ...shared.availability, contractStatus, regions },
     media: { ...shared.media, gallery: [...shared.media.gallery] },
     career: [current, nationalTeam, ...earlier],
     awards: [...awards],

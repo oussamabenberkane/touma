@@ -59,9 +59,9 @@ For a forgotten password, run `invite` again with the same address. Links start 
 ## Going online
 
 Every push to `main` publishes on Vercel (functions in Frankfurt, beside the database) at
-`https://touma.vercel.app`. For now every address, the admin included, asks for a Vercel login. To let
-Touma and clubs in: Vercel project, Settings, Deployment Protection, change "All Deployments" to
-"Standard Protection". Search engines stay out until `published` is `true` in `lib/site.ts`.
+`https://touma.vercel.app`. That address is open to everyone, and the admin has its own sign-in. Preview and
+single-deployment addresses ask for a Vercel login (Settings, Deployment Protection, "Standard Protection").
+Search engines stay out until `published` is `true` in `lib/site.ts`.
 
 ## Design tokens (`app/tokens.css`)
 

@@ -191,12 +191,20 @@
   .score,
   .actions {
     width: 100%;
-    max-width: calc((var(--screen) - 5rem) * 1.3333);
+    max-width: calc((var(--screen) - 6.75rem) * 1.3333);
     margin-inline: auto;
   }
 
   .stage {
-    scroll-margin-bottom: 4.5rem;
+    scroll-margin-bottom: 4.75rem;
+  }
+
+  .score {
+    min-height: 3.4rem;
+  }
+
+  .verdict {
+    font-size: 1.25rem;
   }
 
   .stage > [data-scene="game"] {

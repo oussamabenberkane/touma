@@ -54,7 +54,10 @@ export function BlockGame({ t, children }: { t: Dictionary["game"]; children: Re
     wakeUp();
     finger.current = null;
     stage.current?.focus({ preventScroll: true });
-    stage.current?.scrollIntoView({ block: "nearest" });
+    // "nearest" does nothing while the picture is whole, even with the score below the screen.
+    const score = stage.current?.nextElementSibling?.getBoundingClientRect();
+    const hidden = score !== undefined && score.bottom > window.innerHeight;
+    stage.current?.scrollIntoView({ block: hidden ? "end" : "nearest" });
   };
 
   const stop = () => {

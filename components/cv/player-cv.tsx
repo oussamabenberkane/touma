@@ -1,14 +1,18 @@
 import { Ball } from "@/components/scenes/fallbacks/ball";
 import type { SectionProps } from "@/components/sections/types";
 import { FactList, Pending } from "@/components/ui/pending";
-import { availabilityFacts, profileFacts, seasonLabel, statFacts } from "@/lib/content/facts";
+import { availabilityFacts, profileFacts, seasonLabel, statFacts, type Fact } from "@/lib/content/facts";
 import { absoluteUrl } from "@/lib/site";
 import styles from "./player-cv.module.css";
+
+/** The CV leaves out what is not known yet, where the site marks it. */
+const known = (facts: Fact[]) => facts.filter((fact) => fact.value !== null);
 
 /** One A4 page. Everything on it comes from the same content as the site. */
 export function PlayerCv({ content, t, locale }: SectionProps) {
   const { player, stats, copy, career, references } = content;
   const season = seasonLabel(stats, t);
+  const seasonFacts = known(statFacts(stats, t, locale));
   const url = absoluteUrl(`/${locale}`);
   return (
     <article className={styles.sheet}>
@@ -31,18 +35,20 @@ export function PlayerCv({ content, t, locale }: SectionProps) {
       <div className={styles.columns}>
         <section>
           <h2>{t.cv.profile}</h2>
-          <FactList facts={profileFacts(player, t, locale)} pending={t.pending} className={styles.rows} />
+          <FactList facts={known(profileFacts(player, t, locale))} pending={t.pending} className={styles.rows} />
         </section>
         <div>
-          <section>
-            <h2>{t.cv.stats}</h2>
-            {season ? <p>{season}</p> : null}
-            <FactList facts={statFacts(stats, t, locale)} pending={t.pending} className={styles.rows} />
-          </section>
+          {seasonFacts.length > 0 ? (
+            <section>
+              <h2>{t.cv.stats}</h2>
+              {season ? <p>{season}</p> : null}
+              <FactList facts={seasonFacts} pending={t.pending} className={styles.rows} />
+            </section>
+          ) : null}
           <section>
             <h2>{t.cv.availability}</h2>
             <FactList
-              facts={availabilityFacts(content.availability, t, locale)}
+              facts={known(availabilityFacts(content.availability, t, locale))}
               pending={t.pending}
               className={styles.rows}
             />
@@ -78,9 +84,9 @@ export function PlayerCv({ content, t, locale }: SectionProps) {
             <Pending label={t.cv.pending} />
           )}
         </section>
-        <section>
-          <h2>{t.cv.references}</h2>
-          {references.length > 0 ? (
+        {references.length > 0 ? (
+          <section>
+            <h2>{t.cv.references}</h2>
             <ul className={styles.list}>
               {references.map((reference) => (
                 <li key={reference.id}>
@@ -88,10 +94,8 @@ export function PlayerCv({ content, t, locale }: SectionProps) {
                 </li>
               ))}
             </ul>
-          ) : (
-            <Pending label={t.cv.pending} />
-          )}
-        </section>
+          </section>
+        ) : null}
       </div>
 
       <footer className={styles.foot}>

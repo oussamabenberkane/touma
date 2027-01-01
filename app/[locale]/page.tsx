@@ -13,6 +13,7 @@ import { Video } from "@/components/sections/video";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Footer } from "@/components/ui/footer";
 import { Header } from "@/components/ui/header";
+import { VisitCounter } from "@/components/visits/visit-counter";
 import { getSiteContent } from "@/lib/content";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
@@ -27,6 +28,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <VisitCounter page="home" locale={locale} />
       <JsonLd data={personJsonLd(content, t, locale)} />
       <Header locale={locale} t={t} name={content.player.name} />
       <main id="main" tabIndex={-1}>

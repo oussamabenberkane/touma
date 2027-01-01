@@ -6,6 +6,7 @@ import styles from "@/components/cv/player-cv.module.css";
 import { PrintButton } from "@/components/cv/print-button";
 import { Header } from "@/components/ui/header";
 import ui from "@/components/ui/ui.module.css";
+import { VisitCounter } from "@/components/visits/visit-counter";
 import { getSiteContent } from "@/lib/content";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
@@ -25,6 +26,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
 
   return (
     <>
+      <VisitCounter page="cv" locale={locale} />
       <Header locale={locale} t={t} name={content.player.name} path="/cv" />
       <main id="main" tabIndex={-1} className={styles.page}>
         <div className={styles.tools} data-print="hide">

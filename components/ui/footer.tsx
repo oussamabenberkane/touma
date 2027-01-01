@@ -10,6 +10,7 @@ export function Footer({ locale, t, name }: { locale: Locale; t: Dictionary; nam
         <p>{name}</p>
         <Link href={`/${locale}/cv`}>{t.footer.cv}</Link>
         <a href="#top">{t.footer.top}</a>
+        <p className={styles.footerNote}>{t.footer.visits}</p>
       </div>
     </footer>
   );

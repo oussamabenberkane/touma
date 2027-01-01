@@ -139,7 +139,7 @@ export const fr = {
     broken: "Le jeu n'a pas pu se charger. Rechargez la page pour réessayer.",
     unavailable: "Ce jeu a besoin de la 3D, que ce navigateur ne propose pas.",
   },
-  footer: { cv: "CV à imprimer", top: "Haut de page" },
+  footer: { cv: "CV à imprimer", top: "Haut de page", visits: "Visites comptées sans cookie, sans savoir qui vient." },
   cv: {
     print: "Imprimer ou enregistrer en PDF",
     back: "Retour au site",
